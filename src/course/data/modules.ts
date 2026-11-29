@@ -7,6 +7,7 @@ import { module08 } from "./content/m08";
 import { module10 } from "./content/m10";
 import { module12 } from "./content/m12";
 import type { CourseModule } from "./module-types";
+import { isFinalUnlocked, isModuleUnlocked } from "./module-progression";
 
 export type { CourseModule, CourseActivity, CourseReflection, CourseModuleSection } from "./module-types";
 
@@ -54,15 +55,6 @@ export function getNextModuleId(id: string) {
   return COURSE_MODULES[index + 1].id;
 }
 
-export function isModuleUnlocked(moduleId: string, completedModuleIds: string[]) {
-  const index = COURSE_MODULES.findIndex((module) => module.id === moduleId);
-  if (index <= 0) return true;
-  const previous = COURSE_MODULES[index - 1];
-  return completedModuleIds.includes(previous.id);
-}
+export { isFinalUnlocked, isModuleUnlocked };
 
 export const FINAL_QUIZ_ID = "final";
-
-export function isFinalUnlocked(completedModuleIds: string[]) {
-  return COURSE_MODULES.every((module) => completedModuleIds.includes(module.id));
-}

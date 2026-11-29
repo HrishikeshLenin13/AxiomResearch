@@ -43,3 +43,14 @@ npm test && npm run typecheck
 ## Summary extensions
 
 Markdown downloads escape table text and HTML. CSV includes elapsed study milliseconds; text includes the mean of recorded scores for known modules only. Unscored modules do not become zeroes. Displayed durations share the safe accumulated-time ceiling. Pause and resume both reject nonfinite timestamps without mutating progress.
+
+## Maintenance quality batch 01
+
+- Unknown course module IDs no longer appear unlocked in progression checks.
+- Volunteer IDs in canonical `AX-YYYY-NNNN` form normalize to uppercase; Firestore doc IDs strip `/` and `.` separators.
+- Volunteer name matching, display names, and intern referral lookup collapse internal whitespace.
+- Volunteer stats and progress normalization ignore nonfinite timer and quiz aggregates; percent labels clamp fractional inputs.
+- Quiz scoring counts only in-range integer answers; blank module IDs do not resolve to quizzes.
+- Volunteer record splits ignore rows without an ID; `isUserRole` trims surrounding whitespace.
+
+Regression coverage: `tests/maintenance-quality-batch-01.test.mjs`.

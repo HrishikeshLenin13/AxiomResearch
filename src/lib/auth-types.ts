@@ -11,5 +11,5 @@ export type Profile = {
 export const USER_ROLES: UserRole[] = ["admin", "marketing_intern", "member"];
 
 export function isUserRole(value: string): value is UserRole {
-  return USER_ROLES.includes(value as UserRole);
+  return USER_ROLES.includes(value.trim() as UserRole);
 }

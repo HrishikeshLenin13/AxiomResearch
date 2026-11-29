@@ -2,8 +2,8 @@ import {
   computeInternProgression,
   getInternRecruitCount,
   MENTOR_RECRUIT_THRESHOLD,
-} from "./intern-progression";
-import type { MarketingIntern } from "./marketing-interns";
+} from "./intern-progression.ts";
+import type { MarketingIntern } from "./intern-types.ts";
 
 export const INTERN_PROMOTED_EVENT = "axiom-intern-promoted";
 export const CERTIFICATE_ISSUED_EVENT = "axiom-certificate-issued";

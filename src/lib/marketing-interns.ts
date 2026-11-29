@@ -4,27 +4,14 @@ import {
   markStoreWriteFailed,
   warnLocalMigration,
 } from "./data-sync-status";
-import { applyInternAutomation } from "./intern-automation";
+import { applyInternAutomation } from "./intern-automation.ts";
+import { findInternByReferral } from "./intern-referral.ts";
 import { isSupabaseConfigured, supabase } from "./supabase";
 import { notifyMarketingInternsChanged } from "./sync-events";
 
-export type MarketingRecruit = {
-  name: string;
-  email: string;
-  joinDate: string;
-  referredBy?: string;
-};
-
-export type MarketingIntern = {
-  id: string;
-  name: string;
-  recruits: number;
-  recruitsList: MarketingRecruit[];
-  certificateIssued?: boolean;
-  certificateApproved?: boolean;
-  mentorPromoted?: boolean;
-  roleOverride?: "mentor";
-};
+export type { MarketingIntern, MarketingRecruit } from "./intern-types.ts";
+import type { MarketingIntern, MarketingRecruit } from "./intern-types.ts";
+export { findInternByReferral } from "./intern-referral.ts";
 
 export const MARKETING_INTERNS_KEY = "axiom-marketing-interns";
 
@@ -342,20 +329,6 @@ export function addRecruitToIntern(
       recruitsList,
     };
   });
-}
-
-export function findInternByReferral(
-  interns: MarketingIntern[],
-  referredBy: string,
-): MarketingIntern | undefined {
-  const normalized = referredBy.trim().toLowerCase();
-  if (!normalized) return undefined;
-  return interns.find(
-    (intern) =>
-      intern.id === referredBy ||
-      intern.id.toLowerCase() === normalized ||
-      intern.name.trim().toLowerCase() === normalized,
-  );
 }
 
 export function registerMemberReferral(

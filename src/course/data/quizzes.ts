@@ -1060,8 +1060,10 @@ export const FINAL_QUIZ: ModuleQuiz = {
 };
 
 export function getQuizByModuleId(moduleId: string) {
-  if (moduleId === "final") return FINAL_QUIZ;
-  const quiz = MODULE_QUIZZES.find((entry) => entry.moduleId === moduleId);
+  const id = moduleId.trim();
+  if (!id) return undefined;
+  if (id === "final") return FINAL_QUIZ;
+  const quiz = MODULE_QUIZZES.find((entry) => entry.moduleId === id);
   if (!quiz) return undefined;
   return {
     ...quiz,
@@ -1069,14 +1071,4 @@ export function getQuizByModuleId(moduleId: string) {
   };
 }
 
-export function scoreQuiz(questions: QuizQuestion[], answers: Record<string, number>) {
-  let correct = 0;
-  for (const question of questions) {
-    if (answers[question.id] === question.correctIndex) correct += 1;
-  }
-  return {
-    correct,
-    total: questions.length,
-    score: questions.length === 0 ? 0 : correct / questions.length,
-  };
-}
+export { scoreQuiz } from "../lib/quiz-score.ts";

@@ -41,13 +41,12 @@ function asIso(value: unknown, fallback: string) {
   return fallback;
 }
 
-export function formatVolunteerId(year: number, sequence: number) {
-  return `AX-${year}-${String(sequence).padStart(4, "0")}`;
-}
-
-export function isVolunteerIdFormat(value: string) {
-  return /^AX-\d{4}-\d{4}$/i.test(normalizeVolunteerId(value));
-}
+export {
+  formatVolunteerId,
+  isVolunteerIdFormat,
+  validateVolunteerIdFormat,
+} from "./volunteer-id-format.ts";
+import { formatVolunteerId } from "./volunteer-id-format.ts";
 
 function localNextSequence(year: number) {
   if (typeof localStorage === "undefined") return 1;
@@ -285,13 +284,3 @@ export async function markVolunteerIdCompleted(id: string) {
   });
 }
 
-export function validateVolunteerIdFormat(id: string): { ok: true; id: string } | { ok: false; error: string } {
-  const normalized = normalizeVolunteerId(id);
-  if (!isVolunteerIdFormat(normalized)) {
-    return {
-      ok: false,
-      error: "Enter a valid Volunteer ID in the format AX-2026-0042.",
-    };
-  }
-  return { ok: true, id: normalized };
-}

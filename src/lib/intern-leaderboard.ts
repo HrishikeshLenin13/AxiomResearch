@@ -1,12 +1,14 @@
-import { loadMarketingInterns, type MarketingIntern } from "./marketing-interns";
+import { loadMarketingInterns } from "./marketing-interns";
 import { isSupabaseConfigured, supabase } from "./supabase";
+import {
+  computeInternLeaderboard,
+  rankLeaderboardEntries,
+  type InternLeaderboardEntry,
+} from "./intern-leaderboard-core.ts";
+import type { MarketingIntern } from "./intern-types.ts";
 
-export type InternLeaderboardEntry = {
-  internId: string;
-  name: string;
-  recruitCount: number;
-  rank: number;
-};
+export type { InternLeaderboardEntry };
+export { computeInternLeaderboard };
 
 type MemberCountRow = {
   intern_id: string;
@@ -16,29 +18,6 @@ type InternNameRow = {
   id: string;
   name: string;
 };
-
-function rankLeaderboardEntries(
-  entries: Omit<InternLeaderboardEntry, "rank">[],
-): InternLeaderboardEntry[] {
-  return [...entries]
-    .sort(
-      (left, right) =>
-        right.recruitCount - left.recruitCount || left.name.localeCompare(right.name),
-    )
-    .map((entry, index) => ({
-      ...entry,
-      rank: index + 1,
-    }));
-}
-
-export function computeInternLeaderboard(interns: MarketingIntern[]): InternLeaderboardEntry[] {
-  const entries = interns.map((intern) => ({
-    internId: intern.id,
-    name: intern.name,
-    recruitCount: intern.recruitsList.length,
-  }));
-  return rankLeaderboardEntries(entries);
-}
 
 export function computeInternLeaderboardFromMembers(
   members: MemberCountRow[],
