@@ -62,15 +62,18 @@ export function clearVolunteerIdentity() {
 }
 
 export function namesMatch(left: string, right: string) {
-  return left.trim().toLowerCase() === right.trim().toLowerCase();
+  const normalize = (text: string) => text.trim().replace(/\s+/g, " ").toLowerCase();
+  return normalize(left) === normalize(right);
 }
 
 export function normalizeVolunteerId(value: string) {
-  return value.trim();
+  const trimmed = value.trim();
+  if (/^ax-\d{4}-\d{4}$/i.test(trimmed)) return trimmed.toUpperCase();
+  return trimmed;
 }
 
 export function volunteerDocId(volunteerId: string) {
-  return normalizeVolunteerId(volunteerId).replaceAll("/", "_");
+  return normalizeVolunteerId(volunteerId).replaceAll("/", "_").replaceAll(".", "_");
 }
 
 export function isValidVolunteerId(value: string) {

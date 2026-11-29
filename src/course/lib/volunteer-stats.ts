@@ -12,22 +12,17 @@ export function computeOverallProgressPct(progress: CourseProgressDoc) {
   return Math.round(((modulesPassed + (finalPassed ? 1 : 0)) / (COURSE_MODULE_META.length + 1)) * 100);
 }
 
-export function computeAverageQuizGrade(progress: CourseProgressDoc) {
-  const scores = Object.entries(progress.moduleScores)
-    .filter(([moduleId]) => moduleId !== FINAL_QUIZ_ID)
-    .map(([, record]) => record.score);
-  if (scores.length === 0) return null;
-  return scores.reduce((sum, score) => sum + score, 0) / scores.length;
-}
+export {
+  computeAverageQuizGrade,
+  computeTotalQuizAttempts,
+  formatPercent,
+  volunteerDisplayName,
+} from "./volunteer-metrics.ts";
 
 export function computeFinalGrade(progress: CourseProgressDoc) {
   if (typeof progress.finalGrade === "number") return progress.finalGrade;
   const finalRecord = progress.moduleScores[FINAL_QUIZ_ID];
   return finalRecord?.passed ? finalRecord.score : null;
-}
-
-export function computeTotalQuizAttempts(progress: CourseProgressDoc) {
-  return Object.values(progress.moduleScores).reduce((sum, record) => sum + record.attempts, 0);
 }
 
 export function volunteerStatus(progress: CourseProgressDoc) {
@@ -62,11 +57,6 @@ export function isActiveVolunteer(progress: CourseProgressDoc, now = Date.now())
   return now - lastActive <= ACTIVE_WINDOW_MS;
 }
 
-export function formatPercent(value: number | null | undefined) {
-  if (value == null || Number.isNaN(value)) return "—";
-  return `${Math.round(value * (value <= 1 ? 100 : 1))}%`;
-}
-
 export function formatDateTime(value: string | null | undefined) {
   if (!value) return "—";
   const date = new Date(value);
@@ -88,6 +78,3 @@ export function formatTime(value: string | null | undefined) {
   return date.toLocaleTimeString();
 }
 
-export function volunteerDisplayName(progress: CourseProgressDoc) {
-  return `${progress.firstName} ${progress.lastName}`.trim() || "Volunteer";
-}

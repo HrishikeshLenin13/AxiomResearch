@@ -1,4 +1,4 @@
-import type { MarketingIntern } from "./marketing-interns";
+import type { MarketingIntern } from "./intern-types.ts";
 
 export const MENTOR_RECRUIT_THRESHOLD = 20;
 

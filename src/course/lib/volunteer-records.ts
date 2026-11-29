@@ -24,6 +24,7 @@ import {
   readAccessCodeUsed,
   type VolunteerIdentity,
 } from "./volunteer-session";
+import { splitVolunteerRecords } from "./volunteer-record-split";
 
 export type IdentifyVolunteerResult =
   | { ok: true; progress: CourseProgressDoc; identity: VolunteerIdentity }
@@ -166,13 +167,7 @@ export async function listVolunteerRecords(): Promise<CourseProgressDoc[]> {
   );
 }
 
-export function splitVolunteerRecords(records: CourseProgressDoc[]) {
-  const active = records.filter((row) => !isVolunteerDeleted(row));
-  const deleted = records
-    .filter((row) => isVolunteerDeleted(row))
-    .sort((a, b) => Date.parse(b.deletedAt || b.updatedAt) - Date.parse(a.deletedAt || a.updatedAt));
-  return { active, deleted };
-}
+export { splitVolunteerRecords } from "./volunteer-record-split";
 
 export async function softDeleteVolunteerRecord(volunteerId: string) {
   const id = normalizeVolunteerId(volunteerId);

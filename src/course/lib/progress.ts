@@ -9,6 +9,7 @@ import {
   type Timestamp,
 } from "firebase/firestore";
 import { getFirebaseDb } from "./firebase";
+import { sanitizeTimerFields } from "./progress-timer-sanitize.ts";
 import { volunteerDocId } from "./volunteer-session";
 
 export type ModuleScoreRecord = {
@@ -109,9 +110,7 @@ export function normalizeCourseProgress(
       data.moduleScores && typeof data.moduleScores === "object" && !Array.isArray(data.moduleScores)
         ? { ...data.moduleScores }
         : {},
-    timerAccumulatedMs: typeof data.timerAccumulatedMs === "number" ? data.timerAccumulatedMs : 0,
-    timerSessionStartedAt:
-      typeof data.timerSessionStartedAt === "number" ? data.timerSessionStartedAt : null,
+    ...sanitizeTimerFields(data.timerAccumulatedMs, data.timerSessionStartedAt),
     updatedAt,
     courseSubmitted: Boolean(data.courseSubmitted),
     completedAt: data.completedAt ? asIso(data.completedAt, "") || null : null,
