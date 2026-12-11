@@ -67,6 +67,7 @@ export function CourseDashboard() {
             <button type="button" className="underline underline-offset-4" onClick={() => downloadStudySummary(progress, COURSE_MODULES, activeTimerMs, "json")}>Download JSON</button>
             <button type="button" className="underline underline-offset-4" onClick={() => downloadStudySummary(progress, COURSE_MODULES, activeTimerMs, "csv")}>Download CSV</button>
             <button type="button" className="underline underline-offset-4" onClick={() => downloadStudySummary(progress, COURSE_MODULES, activeTimerMs, "markdown")}>Download Markdown</button>
+            <button type="button" className="underline underline-offset-4" onClick={() => downloadStudySummary(progress, COURSE_MODULES, activeTimerMs, "review-csv")}>Download review queue (CSV)</button>
           </div>
         ) : null}
 
