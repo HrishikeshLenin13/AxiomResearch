@@ -41,9 +41,7 @@ type WebsiteContentRow = {
   sections: WebsiteContentSection[];
 };
 
-type RemoteFetchResult =
-  | { ok: true; data: WebsiteContentStore }
-  | { ok: false; error: string };
+type RemoteFetchResult = { ok: true; data: WebsiteContentStore } | { ok: false; error: string };
 
 const STORE = "website_content" as const;
 
@@ -88,7 +86,10 @@ function mergeWebsiteContent(parsed: Partial<WebsiteContentStore>): WebsiteConte
 function hasWebsiteContentData(content: WebsiteContentStore) {
   return WEBSITE_PAGE_KEYS.some((key) => {
     const page = content[key];
-    return Boolean(page.title.trim()) || page.sections.some((section) => section.heading.trim() || section.body.trim());
+    return (
+      Boolean(page.title.trim()) ||
+      page.sections.some((section) => section.heading.trim() || section.body.trim())
+    );
   });
 }
 
@@ -123,7 +124,9 @@ function rowsToWebsiteContentStore(rows: WebsiteContentRow[]): WebsiteContentSto
 
 async function fetchWebsiteContentFromSupabase(): Promise<RemoteFetchResult> {
   if (!supabase) return { ok: false, error: "Supabase client unavailable." };
-  const { data, error } = await supabase.from("website_content").select("page_key, title, sections");
+  const { data, error } = await supabase
+    .from("website_content")
+    .select("page_key, title, sections");
   if (error) return { ok: false, error: error.message };
   if (!data?.length) return { ok: true, data: createDefaultContent() };
   return { ok: true, data: rowsToWebsiteContentStore(data as WebsiteContentRow[]) };

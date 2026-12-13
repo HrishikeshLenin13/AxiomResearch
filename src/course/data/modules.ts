@@ -9,7 +9,12 @@ import { module12 } from "./content/m12";
 import type { CourseModule } from "./module-types";
 import { isFinalUnlocked, isModuleUnlocked } from "./module-progression";
 
-export type { CourseModule, CourseActivity, CourseReflection, CourseModuleSection } from "./module-types";
+export type {
+  CourseModule,
+  CourseActivity,
+  CourseReflection,
+  CourseModuleSection,
+} from "./module-types";
 
 export const PASSING_SCORE = 0.8;
 export const RETAKE_SCORE_CAP = 0.8;
@@ -40,8 +45,20 @@ export const COURSE_MODULES: CourseModule[] = [
   unit(module04, 3, "module-3", "How to Read Papers", "References, citations, and source material"),
   unit(module02, 4, "module-4", "Developing a Research Question", "Methodology starts here"),
   unit(module07, 5, "module-5", "Experimental Design", "Building a study you can defend"),
-  unit(module08, 6, "module-6", "Data Analysis and Statistics", "What the numbers can and cannot say"),
-  unit(module10, 7, "module-7", "Communication: Writing Papers", "Saying it clearly so the work survives"),
+  unit(
+    module08,
+    6,
+    "module-6",
+    "Data Analysis and Statistics",
+    "What the numbers can and cannot say",
+  ),
+  unit(
+    module10,
+    7,
+    "module-7",
+    "Communication: Writing Papers",
+    "Saying it clearly so the work survives",
+  ),
   unit(module12, 8, "module-8", "AI in Research", "Powerful tool, dangerous shortcut"),
 ];
 

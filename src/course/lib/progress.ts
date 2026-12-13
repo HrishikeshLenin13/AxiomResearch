@@ -107,7 +107,9 @@ export function normalizeCourseProgress(
     completedModuleIds: Array.isArray(data.completedModuleIds) ? [...data.completedModuleIds] : [],
     completedLessonIds: Array.isArray(data.completedLessonIds) ? [...data.completedLessonIds] : [],
     moduleScores:
-      data.moduleScores && typeof data.moduleScores === "object" && !Array.isArray(data.moduleScores)
+      data.moduleScores &&
+      typeof data.moduleScores === "object" &&
+      !Array.isArray(data.moduleScores)
         ? { ...data.moduleScores }
         : {},
     ...sanitizeTimerFields(data.timerAccumulatedMs, data.timerSessionStartedAt),
@@ -184,4 +186,9 @@ export async function listRemoteCourseProgress(): Promise<CourseProgressDoc[]> {
     .filter((doc) => Boolean(doc.volunteerId));
 }
 
-export { getActiveTimerMs, formatDuration, pauseCourseTimer, resumeCourseTimer } from "./course-timer";
+export {
+  getActiveTimerMs,
+  formatDuration,
+  pauseCourseTimer,
+  resumeCourseTimer,
+} from "./course-timer";

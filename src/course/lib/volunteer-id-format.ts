@@ -2,9 +2,7 @@ import { normalizeVolunteerId } from "./volunteer-session.ts";
 
 export function formatVolunteerId(year: number, sequence: number) {
   const safeYear = Number.isFinite(year) ? Math.trunc(year) : new Date().getFullYear();
-  const safeSeq = Number.isFinite(sequence)
-    ? Math.min(9999, Math.max(1, Math.trunc(sequence)))
-    : 1;
+  const safeSeq = Number.isFinite(sequence) ? Math.min(9999, Math.max(1, Math.trunc(sequence))) : 1;
   return `AX-${safeYear}-${String(safeSeq).padStart(4, "0")}`;
 }
 

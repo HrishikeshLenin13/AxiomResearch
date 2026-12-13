@@ -9,7 +9,9 @@ export function computeOverallProgressPct(progress: CourseProgressDoc) {
     progress.completedModuleIds.includes(module.id),
   ).length;
   const finalPassed = Boolean(progress.moduleScores[FINAL_QUIZ_ID]?.passed);
-  return Math.round(((modulesPassed + (finalPassed ? 1 : 0)) / (COURSE_MODULE_META.length + 1)) * 100);
+  return Math.round(
+    ((modulesPassed + (finalPassed ? 1 : 0)) / (COURSE_MODULE_META.length + 1)) * 100,
+  );
 }
 
 export {
@@ -33,7 +35,9 @@ export function volunteerStatus(progress: CourseProgressDoc) {
 
 export function currentModuleLabel(progress: CourseProgressDoc) {
   if (progress.courseSubmitted) return "Submitted";
-  const nextUnit = COURSE_MODULE_META.find((module) => !progress.completedModuleIds.includes(module.id));
+  const nextUnit = COURSE_MODULE_META.find(
+    (module) => !progress.completedModuleIds.includes(module.id),
+  );
   if (nextUnit) return `Unit ${nextUnit.number}: ${nextUnit.title}`;
   if (!progress.moduleScores[FINAL_QUIZ_ID]?.passed) return "Final exam";
   return "Ready to submit";
@@ -77,4 +81,3 @@ export function formatTime(value: string | null | undefined) {
   if (Number.isNaN(date.getTime())) return "—";
   return date.toLocaleTimeString();
 }
-

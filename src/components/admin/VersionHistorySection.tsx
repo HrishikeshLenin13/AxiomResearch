@@ -71,7 +71,9 @@ export function VersionHistorySection() {
                 {versions.map((version) => (
                   <tr key={version.id} className="border-b border-border/70 last:border-b-0">
                     <td className="px-4 py-3 font-medium">{version.label}</td>
-                    <td className="px-4 py-3 text-muted-foreground">{formatVersionDate(version.timestamp)}</td>
+                    <td className="px-4 py-3 text-muted-foreground">
+                      {formatVersionDate(version.timestamp)}
+                    </td>
                     <td className="px-4 py-3 text-right">
                       <button
                         type="button"

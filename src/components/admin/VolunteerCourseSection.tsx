@@ -130,10 +130,7 @@ export function useVolunteerRecords() {
     };
   }, [reloadToken]);
 
-  const { active: liveRecords, deleted } = useMemo(
-    () => splitVolunteerRecords(records),
-    [records],
-  );
+  const { active: liveRecords, deleted } = useMemo(() => splitVolunteerRecords(records), [records]);
 
   const active = useMemo(() => liveRecords.filter((row) => isActiveVolunteer(row)), [liveRecords]);
   const completed = useMemo(() => liveRecords.filter((row) => row.courseSubmitted), [liveRecords]);
@@ -267,7 +264,9 @@ export function RecentlyDeletedVolunteersSection() {
       await permanentlyDeleteVolunteerRecord(volunteerId);
       reload();
     } catch (err) {
-      setActionError(err instanceof Error ? err.message : "Could not permanently delete volunteer.");
+      setActionError(
+        err instanceof Error ? err.message : "Could not permanently delete volunteer.",
+      );
     } finally {
       setDeletingId(null);
     }

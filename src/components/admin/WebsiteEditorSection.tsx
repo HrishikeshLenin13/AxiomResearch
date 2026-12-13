@@ -5,10 +5,7 @@ import {
   WEBSITE_PAGE_KEYS,
   type WebsitePageKey,
 } from "../../lib/website-content";
-import {
-  saveWebsiteVersion,
-  WEBSITE_CONTENT_CHANGED_EVENT,
-} from "../../lib/website-versions";
+import { saveWebsiteVersion, WEBSITE_CONTENT_CHANGED_EVENT } from "../../lib/website-versions";
 import {
   blocksToSections,
   ContentBlockEditor,
@@ -90,7 +87,10 @@ export function WebsiteEditorSection() {
     >
       <form onSubmit={handleSave} className="space-y-6">
         <section className="rounded-xl border border-border bg-white/30 p-4">
-          <label className="block text-xs font-medium uppercase tracking-wide text-muted-foreground" htmlFor="website-editor-page">
+          <label
+            className="block text-xs font-medium uppercase tracking-wide text-muted-foreground"
+            htmlFor="website-editor-page"
+          >
             Select page
           </label>
           <select
@@ -108,7 +108,9 @@ export function WebsiteEditorSection() {
         </section>
 
         <header className="rounded-xl border border-primary/20 bg-primary/5 px-4 py-3">
-          <p className="text-xs font-medium uppercase tracking-wide text-primary">Currently editing</p>
+          <p className="text-xs font-medium uppercase tracking-wide text-primary">
+            Currently editing
+          </p>
           <h4 className="mt-1 text-lg font-semibold">{pageLabels[selectedPage]}</h4>
         </header>
 
@@ -125,7 +127,9 @@ export function WebsiteEditorSection() {
               <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
                 Title
               </span>
-              <span className="text-xs text-muted-foreground">Hero headline on the public page</span>
+              <span className="text-xs text-muted-foreground">
+                Hero headline on the public page
+              </span>
             </div>
             <input
               id="website-editor-title"
@@ -151,7 +155,11 @@ export function WebsiteEditorSection() {
               <button type="submit" className={adminPrimaryButtonClass}>
                 Save content
               </button>
-              <button type="button" onClick={handleSaveVersion} className={adminSecondaryButtonClass}>
+              <button
+                type="button"
+                onClick={handleSaveVersion}
+                className={adminSecondaryButtonClass}
+              >
                 Save Version
               </button>
             </div>

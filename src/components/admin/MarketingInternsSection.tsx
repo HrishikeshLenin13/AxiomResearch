@@ -121,136 +121,143 @@ export function MarketingInternsSection() {
           </div>
         ) : (
           <>
-        <form onSubmit={handleAddIntern} className="flex gap-2">
-          <input
-            value={internName}
-            onChange={(event) => setInternName(event.target.value)}
-            placeholder="Intern name"
-            className={`${adminInputClass} flex-1`}
-          />
-          <button
-            type="submit"
-            className="shrink-0 rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition"
-          >
-            Add
-          </button>
-        </form>
+            <form onSubmit={handleAddIntern} className="flex gap-2">
+              <input
+                value={internName}
+                onChange={(event) => setInternName(event.target.value)}
+                placeholder="Intern name"
+                className={`${adminInputClass} flex-1`}
+              />
+              <button
+                type="submit"
+                className="shrink-0 rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition"
+              >
+                Add
+              </button>
+            </form>
 
-        <div className="space-y-3">
-          {interns.length > 0 ? (
-            <ul className="space-y-2">
-              {interns.map((intern) => {
-                const progression = computeInternProgression(intern);
-                return (
-                <li key={intern.id} className="space-y-2">
-                  <button
-                    type="button"
-                    onClick={() => handleToggleIntern(intern.id)}
-                    aria-expanded={selectedInternId === intern.id}
-                    className={`w-full rounded-2xl border px-4 py-3 text-left text-sm transition ${
-                      selectedInternId === intern.id
-                        ? "border-primary bg-primary/5"
-                        : "border-border hover:bg-white/40"
-                    }`}
-                  >
-                    <span className="font-medium">
-                      {intern.name} — {intern.recruits} recruits
-                    </span>
-                    <span className="mt-1 block text-xs text-muted-foreground">
-                      {formatInternRole(progression.role)} · Eligible for Certificate:{" "}
-                      {formatCertificateEligibility(progression.eligibleForCertificate)}
-                    </span>
-                  </button>
+            <div className="space-y-3">
+              {interns.length > 0 ? (
+                <ul className="space-y-2">
+                  {interns.map((intern) => {
+                    const progression = computeInternProgression(intern);
+                    return (
+                      <li key={intern.id} className="space-y-2">
+                        <button
+                          type="button"
+                          onClick={() => handleToggleIntern(intern.id)}
+                          aria-expanded={selectedInternId === intern.id}
+                          className={`w-full rounded-2xl border px-4 py-3 text-left text-sm transition ${
+                            selectedInternId === intern.id
+                              ? "border-primary bg-primary/5"
+                              : "border-border hover:bg-white/40"
+                          }`}
+                        >
+                          <span className="font-medium">
+                            {intern.name} — {intern.recruits} recruits
+                          </span>
+                          <span className="mt-1 block text-xs text-muted-foreground">
+                            {formatInternRole(progression.role)} · Eligible for Certificate:{" "}
+                            {formatCertificateEligibility(progression.eligibleForCertificate)}
+                          </span>
+                        </button>
 
-                  {selectedInternId === intern.id && selectedIntern && (
-                    <div className="rounded-2xl border border-border bg-white/30 p-4">
-                      <h3 className="font-semibold">{selectedIntern.name}</h3>
-                      <p className="mt-1 text-sm text-muted-foreground">
-                        {selectedIntern.recruits} recruited member(s)
-                      </p>
-                      <p className="mt-1 text-xs text-muted-foreground">
-                        Role: {selectedProgression ? formatInternRole(selectedProgression.role) : "Intern"}
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        Eligible for Certificate:{" "}
-                        {selectedProgression
-                          ? formatCertificateEligibility(selectedProgression.eligibleForCertificate)
-                          : "No"}
-                      </p>
-                      {selectedProgression && selectedProgression.recruitsNeededForNextLevel > 0 && (
-                        <p className="text-xs text-muted-foreground">
-                          {selectedProgression.recruitsNeededForNextLevel} more recruit(s) to reach Mentor
-                        </p>
-                      )}
-                      {selectedIntern.recruitsList.length > 0 ? (
-                        <ul className="mt-3 space-y-2 text-sm">
-                          {selectedIntern.recruitsList.map((recruit, index) => (
-                            <li
-                              key={`${recruit.email}-${index}`}
-                              className="rounded-xl border border-border/60 bg-white/40 px-3 py-2"
-                            >
-                              <div className="font-medium">{recruit.name}</div>
-                              <div className="text-muted-foreground">{recruit.email}</div>
-                              <div className="text-xs text-muted-foreground">
-                                Joined {recruit.joinDate}
-                              </div>
-                            </li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <p className="mt-3 text-sm text-muted-foreground">
-                          No recruits assigned yet.
-                        </p>
-                      )}
-                    </div>
-                  )}
-                </li>
-              );
-              })}
-            </ul>
-          ) : (
-            <p className="text-sm text-muted-foreground">No marketing interns yet.</p>
-          )}
-        </div>
+                        {selectedInternId === intern.id && selectedIntern && (
+                          <div className="rounded-2xl border border-border bg-white/30 p-4">
+                            <h3 className="font-semibold">{selectedIntern.name}</h3>
+                            <p className="mt-1 text-sm text-muted-foreground">
+                              {selectedIntern.recruits} recruited member(s)
+                            </p>
+                            <p className="mt-1 text-xs text-muted-foreground">
+                              Role:{" "}
+                              {selectedProgression
+                                ? formatInternRole(selectedProgression.role)
+                                : "Intern"}
+                            </p>
+                            <p className="text-xs text-muted-foreground">
+                              Eligible for Certificate:{" "}
+                              {selectedProgression
+                                ? formatCertificateEligibility(
+                                    selectedProgression.eligibleForCertificate,
+                                  )
+                                : "No"}
+                            </p>
+                            {selectedProgression &&
+                              selectedProgression.recruitsNeededForNextLevel > 0 && (
+                                <p className="text-xs text-muted-foreground">
+                                  {selectedProgression.recruitsNeededForNextLevel} more recruit(s)
+                                  to reach Mentor
+                                </p>
+                              )}
+                            {selectedIntern.recruitsList.length > 0 ? (
+                              <ul className="mt-3 space-y-2 text-sm">
+                                {selectedIntern.recruitsList.map((recruit, index) => (
+                                  <li
+                                    key={`${recruit.email}-${index}`}
+                                    className="rounded-xl border border-border/60 bg-white/40 px-3 py-2"
+                                  >
+                                    <div className="font-medium">{recruit.name}</div>
+                                    <div className="text-muted-foreground">{recruit.email}</div>
+                                    <div className="text-xs text-muted-foreground">
+                                      Joined {recruit.joinDate}
+                                    </div>
+                                  </li>
+                                ))}
+                              </ul>
+                            ) : (
+                              <p className="mt-3 text-sm text-muted-foreground">
+                                No recruits assigned yet.
+                              </p>
+                            )}
+                          </div>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <p className="text-sm text-muted-foreground">No marketing interns yet.</p>
+              )}
+            </div>
 
-        <form
-          onSubmit={handleAddMember}
-          className="space-y-3 rounded-2xl border border-border bg-white/20 p-4"
-        >
-          <p className="text-sm font-medium">Register member</p>
-          <input
-            value={memberName}
-            onChange={(event) => setMemberName(event.target.value)}
-            placeholder="Member name"
-            className={adminInputClass}
-          />
-          <input
-            value={memberEmail}
-            onChange={(event) => setMemberEmail(event.target.value)}
-            placeholder="Member email"
-            type="email"
-            className={adminInputClass}
-          />
-          <select
-            value={assignedInternId}
-            onChange={(event) => setAssignedInternId(event.target.value)}
-            className={adminInputClass}
-          >
-            <option value="">Assigned intern</option>
-            {interns.map((intern) => (
-              <option key={intern.id} value={intern.id}>
-                {intern.name}
-              </option>
-            ))}
-          </select>
-          <button
-            type="submit"
-            disabled={interns.length === 0}
-            className="w-full rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition disabled:opacity-50"
-          >
-            Add member
-          </button>
-        </form>
+            <form
+              onSubmit={handleAddMember}
+              className="space-y-3 rounded-2xl border border-border bg-white/20 p-4"
+            >
+              <p className="text-sm font-medium">Register member</p>
+              <input
+                value={memberName}
+                onChange={(event) => setMemberName(event.target.value)}
+                placeholder="Member name"
+                className={adminInputClass}
+              />
+              <input
+                value={memberEmail}
+                onChange={(event) => setMemberEmail(event.target.value)}
+                placeholder="Member email"
+                type="email"
+                className={adminInputClass}
+              />
+              <select
+                value={assignedInternId}
+                onChange={(event) => setAssignedInternId(event.target.value)}
+                className={adminInputClass}
+              >
+                <option value="">Assigned intern</option>
+                {interns.map((intern) => (
+                  <option key={intern.id} value={intern.id}>
+                    {intern.name}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="submit"
+                disabled={interns.length === 0}
+                className="w-full rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition disabled:opacity-50"
+              >
+                Add member
+              </button>
+            </form>
           </>
         )}
       </div>

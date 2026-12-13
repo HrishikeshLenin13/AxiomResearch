@@ -117,7 +117,9 @@ export function VolunteerIdsSection() {
         lastName,
         notes,
       });
-      setMessage(`Created ${created.id}${created.firstName ? ` for ${created.firstName} ${created.lastName}` : ""}.`);
+      setMessage(
+        `Created ${created.id}${created.firstName ? ` for ${created.firstName} ${created.lastName}` : ""}.`,
+      );
       setFirstName("");
       setLastName("");
       setNotes("");
@@ -221,7 +223,11 @@ export function VolunteerIdsSection() {
             >
               Generate batch
             </button>
-            <button type="button" onClick={() => void copyUnusedIds()} className={adminGhostButtonClass}>
+            <button
+              type="button"
+              onClick={() => void copyUnusedIds()}
+              className={adminGhostButtonClass}
+            >
               Copy unused IDs
             </button>
           </div>

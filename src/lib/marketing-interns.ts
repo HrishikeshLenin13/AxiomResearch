@@ -30,9 +30,7 @@ type MemberRow = {
   referred_by: string | null;
 };
 
-type RemoteFetchResult =
-  | { ok: true; data: MarketingIntern[] }
-  | { ok: false; error: string };
+type RemoteFetchResult = { ok: true; data: MarketingIntern[] } | { ok: false; error: string };
 
 const STORE = "marketing_interns" as const;
 
@@ -98,7 +96,9 @@ function loadMarketingInternsFromLocalStorage(): MarketingIntern[] {
     if (!raw) return [];
     const parsed = JSON.parse(raw) as Partial<MarketingIntern>[];
     if (!Array.isArray(parsed)) return [];
-    return parsed.map(normalizeIntern).filter((intern): intern is MarketingIntern => intern !== null);
+    return parsed
+      .map(normalizeIntern)
+      .filter((intern): intern is MarketingIntern => intern !== null);
   } catch {
     return [];
   }
@@ -109,7 +109,10 @@ function saveMarketingInternsToLocalStorage(interns: MarketingIntern[]) {
   localStorage.setItem(MARKETING_INTERNS_KEY, JSON.stringify(interns));
 }
 
-function rowsToMarketingInterns(internRows: MarketingInternRow[], memberRows: MemberRow[]): MarketingIntern[] {
+function rowsToMarketingInterns(
+  internRows: MarketingInternRow[],
+  memberRows: MemberRow[],
+): MarketingIntern[] {
   const membersByIntern = new Map<string, MarketingRecruit[]>();
   for (const member of memberRows) {
     const recruits = membersByIntern.get(member.intern_id) ?? [];
@@ -167,7 +170,9 @@ async function persistMarketingInternsToSupabase(interns: MarketingIntern[]): Pr
   }));
 
   if (internRows.length > 0) {
-    const { error } = await supabase.from("marketing_interns").upsert(internRows, { onConflict: "id" });
+    const { error } = await supabase
+      .from("marketing_interns")
+      .upsert(internRows, { onConflict: "id" });
     if (error) {
       markStoreWriteFailed(STORE, error.message);
       return false;
@@ -177,7 +182,10 @@ async function persistMarketingInternsToSupabase(interns: MarketingIntern[]): Pr
   const internIds = interns.map((intern) => intern.id);
 
   if (internIds.length > 0) {
-    const { error: deleteMembersError } = await supabase.from("members").delete().in("intern_id", internIds);
+    const { error: deleteMembersError } = await supabase
+      .from("members")
+      .delete()
+      .in("intern_id", internIds);
     if (deleteMembersError) {
       markStoreWriteFailed(STORE, deleteMembersError.message);
       return false;
@@ -212,7 +220,9 @@ async function persistMarketingInternsToSupabase(interns: MarketingIntern[]): Pr
   }
 
   if (internIds.length > 0) {
-    const { data: remoteInterns, error: selectError } = await supabase.from("marketing_interns").select("id");
+    const { data: remoteInterns, error: selectError } = await supabase
+      .from("marketing_interns")
+      .select("id");
     if (selectError) {
       markStoreWriteFailed(STORE, selectError.message);
       return false;
@@ -220,7 +230,10 @@ async function persistMarketingInternsToSupabase(interns: MarketingIntern[]): Pr
     const remoteIds = (remoteInterns ?? []).map((row) => row.id as string);
     const staleIds = remoteIds.filter((id) => !internIds.includes(id));
     if (staleIds.length > 0) {
-      const { error: deleteStaleError } = await supabase.from("marketing_interns").delete().in("id", staleIds);
+      const { error: deleteStaleError } = await supabase
+        .from("marketing_interns")
+        .delete()
+        .in("id", staleIds);
       if (deleteStaleError) {
         markStoreWriteFailed(STORE, deleteStaleError.message);
         return false;

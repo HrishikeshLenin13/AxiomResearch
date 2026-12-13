@@ -22,7 +22,11 @@ function normalizeProfile(row: Record<string, unknown> | null): Profile | null {
 
 export async function fetchProfile(userId: string): Promise<Profile | null> {
   if (!supabase) return null;
-  const { data, error } = await supabase.from("profiles").select("id, email, full_name, role, created_at").eq("id", userId).maybeSingle();
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("id, email, full_name, role, created_at")
+    .eq("id", userId)
+    .maybeSingle();
   if (error || !data) return null;
   return normalizeProfile(data as Record<string, unknown>);
 }

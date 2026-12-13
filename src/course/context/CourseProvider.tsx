@@ -30,9 +30,16 @@ import {
   type CourseProgressDoc,
   type ModuleScoreRecord,
 } from "../lib/progress";
-import { buildVolunteerSheetsPayload, queueSheetsSync, type SheetsSyncEvent } from "../lib/sheets-sync";
+import {
+  buildVolunteerSheetsPayload,
+  queueSheetsSync,
+  type SheetsSyncEvent,
+} from "../lib/sheets-sync";
 import { writeLocalVolunteerProgress } from "../lib/volunteer-cache";
-import { registerNewVolunteer as registerNewVolunteerRecord, resumeVolunteerById } from "../lib/volunteer-records";
+import {
+  registerNewVolunteer as registerNewVolunteerRecord,
+  resumeVolunteerById,
+} from "../lib/volunteer-records";
 import {
   clearVolunteerIdentity,
   readAccessGranted,
@@ -114,14 +121,20 @@ export function CourseProvider({ children }: { children: ReactNode }) {
     volunteerRef.current = volunteer;
   }, [volunteer]);
 
-  const syncProgress = useCallback((event: SheetsSyncEvent, next: CourseProgressDoc, timeMs: number) => {
-    if (!next.volunteerId) return;
-    queueSheetsSync(buildVolunteerSheetsPayload(event, next, timeMs, {
-      uid: userRef.current?.uid ?? next.volunteerId,
-      email: userRef.current?.email ?? next.email,
-      name: userRef.current?.displayName ?? `${next.firstName} ${next.lastName}`.trim(),
-    }), (message) => setSheetsWarning(message));
-  }, []);
+  const syncProgress = useCallback(
+    (event: SheetsSyncEvent, next: CourseProgressDoc, timeMs: number) => {
+      if (!next.volunteerId) return;
+      queueSheetsSync(
+        buildVolunteerSheetsPayload(event, next, timeMs, {
+          uid: userRef.current?.uid ?? next.volunteerId,
+          email: userRef.current?.email ?? next.email,
+          name: userRef.current?.displayName ?? `${next.firstName} ${next.lastName}`.trim(),
+        }),
+        (message) => setSheetsWarning(message),
+      );
+    },
+    [],
+  );
 
   const persistProgress = useCallback(
     async (next: CourseProgressDoc, event: SheetsSyncEvent = "progress") => {
@@ -278,29 +291,32 @@ export function CourseProvider({ children }: { children: ReactNode }) {
     return true;
   }, []);
 
-  const registerNewVolunteer = useCallback(async (
-    firstName: string,
-    lastName: string,
-  ): Promise<RegisterVolunteerResult> => {
-    const result = await registerNewVolunteerRecord(firstName, lastName);
-    if (!result.ok) return result;
-    await persistProgress(result.progress, "login");
-    return {
-      ok: true,
-      volunteerId: result.identity.volunteerId,
-      firstName: result.identity.firstName,
-      lastName: result.identity.lastName,
-    };
-  }, [persistProgress]);
+  const registerNewVolunteer = useCallback(
+    async (firstName: string, lastName: string): Promise<RegisterVolunteerResult> => {
+      const result = await registerNewVolunteerRecord(firstName, lastName);
+      if (!result.ok) return result;
+      await persistProgress(result.progress, "login");
+      return {
+        ok: true,
+        volunteerId: result.identity.volunteerId,
+        firstName: result.identity.firstName,
+        lastName: result.identity.lastName,
+      };
+    },
+    [persistProgress],
+  );
 
-  const resumeVolunteer = useCallback(async (volunteerId: string): Promise<IdentifyResult> => {
-    const result = await resumeVolunteerById(volunteerId);
-    if (!result.ok) return result;
-    writeVolunteerIdentity(result.identity);
-    setVolunteer(result.identity);
-    await persistProgress(result.progress, "login");
-    return { ok: true };
-  }, [persistProgress]);
+  const resumeVolunteer = useCallback(
+    async (volunteerId: string): Promise<IdentifyResult> => {
+      const result = await resumeVolunteerById(volunteerId);
+      if (!result.ok) return result;
+      writeVolunteerIdentity(result.identity);
+      setVolunteer(result.identity);
+      await persistProgress(result.progress, "login");
+      return { ok: true };
+    },
+    [persistProgress],
+  );
 
   const switchVolunteer = useCallback(() => {
     clearVolunteerIdentity();
@@ -360,10 +376,7 @@ export function CourseProvider({ children }: { children: ReactNode }) {
 
   const resetCourseProgress = useCallback(async () => {
     const identity = volunteerRef.current;
-    const email =
-      progressRef.current?.email ||
-      userRef.current?.email ||
-      "";
+    const email = progressRef.current?.email || userRef.current?.email || "";
     await persistProgress(
       {
         ...emptyCourseProgress(email, identity ?? undefined),

@@ -68,7 +68,10 @@ function volunteerIdRef(id: string) {
   return doc(db, VOLUNTEER_IDS_COLLECTION, volunteerDocId(id));
 }
 
-function normalizeRecord(id: string, data: Partial<VolunteerIdRecord> | null | undefined): VolunteerIdRecord {
+function normalizeRecord(
+  id: string,
+  data: Partial<VolunteerIdRecord> | null | undefined,
+): VolunteerIdRecord {
   const now = new Date().toISOString();
   return {
     id: normalizeVolunteerId(id),
@@ -152,7 +155,11 @@ export async function generateVolunteerIdForSignup(
         throw new Error("Could not assign a unique Volunteer ID. Please try again.");
       }
 
-      transaction.set(counterRef, { sequence: next, updatedAt: serverTimestamp() }, { merge: true });
+      transaction.set(
+        counterRef,
+        { sequence: next, updatedAt: serverTimestamp() },
+        { merge: true },
+      );
       transaction.set(idRef, {
         id: candidateId,
         firstName: trimmedFirst,
@@ -203,7 +210,9 @@ export async function createVolunteerId(options?: {
   if (!db) throw new Error("Firebase is not configured.");
 
   const year = new Date().getFullYear();
-  const id = normalizeVolunteerId(options?.id || formatVolunteerId(year, await nextSequenceForYear(year)));
+  const id = normalizeVolunteerId(
+    options?.id || formatVolunteerId(year, await nextSequenceForYear(year)),
+  );
   const targetRef = volunteerIdRef(id);
   if (!targetRef) throw new Error("Firebase is not configured.");
 
@@ -283,4 +292,3 @@ export async function markVolunteerIdCompleted(id: string) {
     updatedAt: serverTimestamp(),
   });
 }
-

@@ -103,7 +103,11 @@ test("blank-quiz-module-id-is-undefined", () => {
 
 test("volunteer-display-name-collapses-spaces", () => {
   assert.equal(
-    volunteerMetrics.volunteerDisplayName({ firstName: "  Sam ", lastName: "  Lee  ", moduleScores: {} }),
+    volunteerMetrics.volunteerDisplayName({
+      firstName: "  Sam ",
+      lastName: "  Lee  ",
+      moduleScores: {},
+    }),
     "Sam Lee",
   );
 });

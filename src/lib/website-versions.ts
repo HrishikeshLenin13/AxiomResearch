@@ -29,9 +29,7 @@ type WebsiteVersionRow = {
   data: WebsiteContentStore;
 };
 
-type RemoteFetchResult =
-  | { ok: true; data: WebsiteContentVersion[] }
-  | { ok: false; error: string };
+type RemoteFetchResult = { ok: true; data: WebsiteContentVersion[] } | { ok: false; error: string };
 
 const STORE = "website_versions" as const;
 
@@ -107,7 +105,9 @@ async function insertWebsiteVersionToSupabase(version: WebsiteContentVersion): P
   return true;
 }
 
-async function upsertWebsiteVersionsToSupabase(versions: WebsiteContentVersion[]): Promise<boolean> {
+async function upsertWebsiteVersionsToSupabase(
+  versions: WebsiteContentVersion[],
+): Promise<boolean> {
   if (!supabase || versions.length === 0) return false;
   const { error } = await supabase.from("website_versions").upsert(
     versions.map((version) => ({

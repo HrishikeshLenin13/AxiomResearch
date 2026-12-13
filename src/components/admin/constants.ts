@@ -1,8 +1,7 @@
 export const adminInputClass =
   "w-full rounded-2xl border border-border bg-white/40 px-3 py-2.5 text-sm outline-none focus:border-primary";
 
-export const adminBlockCardClass =
-  "rounded-xl border border-border bg-white/50 p-4 shadow-sm";
+export const adminBlockCardClass = "rounded-xl border border-border bg-white/50 p-4 shadow-sm";
 
 export const adminPrimaryButtonClass =
   "rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition";

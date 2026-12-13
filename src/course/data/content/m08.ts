@@ -17,7 +17,7 @@ export const module08: CourseModule = {
   sections: [
     {
       title: "Why Statistics Matter in Research",
-      body: "Data without analysis is noise. Statistics is the set of tools researchers use to summarize evidence, quantify uncertainty, and decide how much trust to place in patterns that might otherwise be coincidence. You do not need to become a professional statistician to conduct strong student research—but you do need to understand what common numbers mean and what they cannot say.\n\nConsider a simple classroom example. You test whether a five-minute breathing exercise lowers heart rate before presentations. You measure ten students before and after. Their average heart rate drops from 92 to 86 beats per minute. Is that a real effect or random fluctuation? Statistics helps you describe the drop, estimate how much variability existed across students, and judge whether a similar drop might appear by chance even if the exercise did nothing.\n\nStatistics also protects you from fooling yourself. Humans excel at spotting patterns—even when none exist. A few lucky coin flips feel like a \"hot hand.\" A week of sunny days during a festival feels like the ritual worked. Formal analysis slows impulsive conclusions and forces you to report uncertainty honestly.\n\nThis module covers foundations: descriptive statistics, distributions, correlation versus causation, and introductory inference. Advanced techniques—regression, ANOVA, Bayesian methods—build on these ideas. Master the basics first; they appear in nearly every paper you will read.",
+      body: 'Data without analysis is noise. Statistics is the set of tools researchers use to summarize evidence, quantify uncertainty, and decide how much trust to place in patterns that might otherwise be coincidence. You do not need to become a professional statistician to conduct strong student research—but you do need to understand what common numbers mean and what they cannot say.\n\nConsider a simple classroom example. You test whether a five-minute breathing exercise lowers heart rate before presentations. You measure ten students before and after. Their average heart rate drops from 92 to 86 beats per minute. Is that a real effect or random fluctuation? Statistics helps you describe the drop, estimate how much variability existed across students, and judge whether a similar drop might appear by chance even if the exercise did nothing.\n\nStatistics also protects you from fooling yourself. Humans excel at spotting patterns—even when none exist. A few lucky coin flips feel like a "hot hand." A week of sunny days during a festival feels like the ritual worked. Formal analysis slows impulsive conclusions and forces you to report uncertainty honestly.\n\nThis module covers foundations: descriptive statistics, distributions, correlation versus causation, and introductory inference. Advanced techniques—regression, ANOVA, Bayesian methods—build on these ideas. Master the basics first; they appear in nearly every paper you will read.',
       callouts: [
         {
           type: "did-you-know",
@@ -28,7 +28,7 @@ export const module08: CourseModule = {
     },
     {
       title: "Descriptive Statistics",
-      body: "Descriptive statistics summarize datasets. The mean (average) adds all values and divides by count. It uses every data point but is sensitive to outliers—a single extremely high score can pull the mean upward. The median is the middle value when data are ordered; half the observations fall above and half below. Median resists outliers and often better represents \"typical\" income or housing prices in skewed distributions.\n\nThe mode is the most frequent value—useful for categorical data (most common survey response) but may not exist or may be uninformative for continuous measurements. Range (max minus min) gives spread but ignores everything in between. Variance and standard deviation quantify typical distance from the mean. Low standard deviation means points cluster tightly; high standard deviation means wide spread.\n\nAlways report descriptive stats appropriate to your data type. Means for skewed reaction times can mislead; medians may tell a truer story. Pair centers with spread: \"Mean quiz score was 78 (SD = 12)\" communicates both average and variability. Graphs complement numbers—histograms reveal shape that summaries hide.\n\nWhen comparing groups, describe each group separately before testing differences. \"Group A: M = 81, SD = 9; Group B: M = 74, SD = 14\" sets up meaningful comparison. Readers can see not only average differences but whether groups overlapped substantially.",
+      body: 'Descriptive statistics summarize datasets. The mean (average) adds all values and divides by count. It uses every data point but is sensitive to outliers—a single extremely high score can pull the mean upward. The median is the middle value when data are ordered; half the observations fall above and half below. Median resists outliers and often better represents "typical" income or housing prices in skewed distributions.\n\nThe mode is the most frequent value—useful for categorical data (most common survey response) but may not exist or may be uninformative for continuous measurements. Range (max minus min) gives spread but ignores everything in between. Variance and standard deviation quantify typical distance from the mean. Low standard deviation means points cluster tightly; high standard deviation means wide spread.\n\nAlways report descriptive stats appropriate to your data type. Means for skewed reaction times can mislead; medians may tell a truer story. Pair centers with spread: "Mean quiz score was 78 (SD = 12)" communicates both average and variability. Graphs complement numbers—histograms reveal shape that summaries hide.\n\nWhen comparing groups, describe each group separately before testing differences. "Group A: M = 81, SD = 9; Group B: M = 74, SD = 14" sets up meaningful comparison. Readers can see not only average differences but whether groups overlapped substantially.',
     },
     {
       title: "Distributions, Outliers, and Visual Thinking",
@@ -37,13 +37,13 @@ export const module08: CourseModule = {
         {
           type: "mistake",
           title: "The average trap",
-          body: "Reporting only the mean without spread or graph shape hides important stories. If half your plants died and half thrived, the mean height might look \"average\" while no plant was actually typical.",
+          body: 'Reporting only the mean without spread or graph shape hides important stories. If half your plants died and half thrived, the mean height might look "average" while no plant was actually typical.',
         },
       ],
     },
     {
       title: "Correlation vs. Causation",
-      body: "Correlation measures how two variables move together, usually summarized by correlation coefficient r between -1 and +1. Values near +1 mean when one variable increases, the other tends to increase. Values near -1 mean inverse association. Values near zero mean little linear relationship.\n\nCorrelation does not imply causation. Ice cream sales and drowning incidents both rise in summer—heat drives both, not ice cream causing drowning. Strong correlations can reflect confounding, reverse causation, or coincidence. Observational studies especially require cautious language: \"associated with\" rather than \"causes.\"\n\nEstablishing causation typically requires controlled experiments, temporal order (cause precedes effect), plausible mechanism, and consistency across studies. Even experiments can mislead if poorly controlled. Media headlines routinely confuse correlation with causation; your research writing should not.\n\nWhen you report correlations, note sample size and context. r = 0.85 from three points is meaningless noise. r = 0.35 from 500 participants might be statistically detectable but practically modest—explaining only part of the variation. Always pair correlation with a scatterplot so nonlinear relationships are visible.",
+      body: 'Correlation measures how two variables move together, usually summarized by correlation coefficient r between -1 and +1. Values near +1 mean when one variable increases, the other tends to increase. Values near -1 mean inverse association. Values near zero mean little linear relationship.\n\nCorrelation does not imply causation. Ice cream sales and drowning incidents both rise in summer—heat drives both, not ice cream causing drowning. Strong correlations can reflect confounding, reverse causation, or coincidence. Observational studies especially require cautious language: "associated with" rather than "causes."\n\nEstablishing causation typically requires controlled experiments, temporal order (cause precedes effect), plausible mechanism, and consistency across studies. Even experiments can mislead if poorly controlled. Media headlines routinely confuse correlation with causation; your research writing should not.\n\nWhen you report correlations, note sample size and context. r = 0.85 from three points is meaningless noise. r = 0.35 from 500 participants might be statistically detectable but practically modest—explaining only part of the variation. Always pair correlation with a scatterplot so nonlinear relationships are visible.',
     },
     {
       title: "Introduction to Inference",
@@ -51,7 +51,7 @@ export const module08: CourseModule = {
     },
     {
       title: "Interpreting and Communicating Results Responsibly",
-      body: "Responsible reporting starts with transparency. Share your sample size, descriptive statistics, tests used, assumptions checked, and any data exclusions. Hide nothing that affects interpretation. Selective reporting—only mentioning outcomes that \"worked\"—damages trust and has contributed to reproducibility crises in science.\n\nUse plain language for non-expert audiences. Instead of \"We rejected the null at α = 0.05,\" write \"Students who used the study strategy scored higher on average; the difference was unlikely to occur by chance alone given our sample, though the effect was moderate and should be tested in larger groups.\" Translate numbers into meaning.\n\nAvoid common misinterpretations: do not say \"prove,\" do not treat p = 0.06 as totally different from p = 0.04 without context, and do not ignore confidence intervals. Acknowledge limitations—small samples, convenience recruitment, single measurement times—that constrain generalization.\n\nTools like Google Sheets, Excel, Python, R, or jamovi can compute statistics. Software does not replace thinking. Check that formulas reference correct cells, that units make sense, and that outputs answer your actual research question. When possible, verify one calculation by hand to build intuition.\n\nStatistics supports scientific judgment; it does not replace it. Combine numerical results with your design quality, prior literature, and real-world importance. That integration—not any single p-value—is what makes research credible.",
+      body: 'Responsible reporting starts with transparency. Share your sample size, descriptive statistics, tests used, assumptions checked, and any data exclusions. Hide nothing that affects interpretation. Selective reporting—only mentioning outcomes that "worked"—damages trust and has contributed to reproducibility crises in science.\n\nUse plain language for non-expert audiences. Instead of "We rejected the null at α = 0.05," write "Students who used the study strategy scored higher on average; the difference was unlikely to occur by chance alone given our sample, though the effect was moderate and should be tested in larger groups." Translate numbers into meaning.\n\nAvoid common misinterpretations: do not say "prove," do not treat p = 0.06 as totally different from p = 0.04 without context, and do not ignore confidence intervals. Acknowledge limitations—small samples, convenience recruitment, single measurement times—that constrain generalization.\n\nTools like Google Sheets, Excel, Python, R, or jamovi can compute statistics. Software does not replace thinking. Check that formulas reference correct cells, that units make sense, and that outputs answer your actual research question. When possible, verify one calculation by hand to build intuition.\n\nStatistics supports scientific judgment; it does not replace it. Combine numerical results with your design quality, prior literature, and real-world importance. That integration—not any single p-value—is what makes research credible.',
     },
   ],
   vocabulary: [
@@ -72,8 +72,7 @@ export const module08: CourseModule = {
     },
     {
       term: "Distribution",
-      definition:
-        "The pattern showing how frequently different values occur in a dataset.",
+      definition: "The pattern showing how frequently different values occur in a dataset.",
     },
     {
       term: "Outlier",
@@ -117,7 +116,7 @@ export const module08: CourseModule = {
     "Equating statistical significance with large or meaningful real-world effects.",
     "Using the mean alone on skewed data or data with extreme outliers without comment.",
     "Claiming causation from correlational surveys or uncontrolled comparisons.",
-    "Treating p = 0.05 as a magical boundary that makes results \"true\" or \"false.\"",
+    'Treating p = 0.05 as a magical boundary that makes results "true" or "false."',
   ],
   researchTips: [
     "Make histograms or scatterplots before running tests—your eyes catch problems formulas miss.",
@@ -149,7 +148,7 @@ export const module08: CourseModule = {
       "Define the statistic conceptually before giving your numeric result.",
       "Connect the number to your research question or hypothesis—not just to the spreadsheet.",
       "Include one limitation such as sample size, measurement error, or correlational design.",
-      "Avoid jargon like \"reject the null\" without translation.",
+      'Avoid jargon like "reject the null" without translation.',
     ],
     wordCount: "150–300 words",
     rubric: [

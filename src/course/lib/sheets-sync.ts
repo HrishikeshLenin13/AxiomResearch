@@ -152,10 +152,7 @@ async function postSheetsPayload(url: string, payload: SheetsSyncPayload) {
 
 let syncQueue: Promise<void> = Promise.resolve();
 
-export function queueSheetsSync(
-  payload: SheetsSyncPayload,
-  onError?: (message: string) => void,
-) {
+export function queueSheetsSync(payload: SheetsSyncPayload, onError?: (message: string) => void) {
   const url = import.meta.env.VITE_GOOGLE_SHEETS_WEBHOOK_URL?.trim();
   if (!url) return;
 

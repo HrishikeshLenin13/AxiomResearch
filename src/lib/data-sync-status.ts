@@ -101,9 +101,10 @@ export function markStoreSynced(store: DataStore, source: "supabase" | "localSto
   updateStoreSnapshot(store, {
     source,
     usingFallback: source === "localStorage" && isSupabaseConfigured(),
-    fallbackReason: source === "localStorage" && isSupabaseConfigured()
-      ? storeSnapshots[store].fallbackReason
-      : null,
+    fallbackReason:
+      source === "localStorage" && isSupabaseConfigured()
+        ? storeSnapshots[store].fallbackReason
+        : null,
     lastError: null,
     lastSyncedAt: Date.now(),
   });
@@ -172,7 +173,11 @@ export async function verifySupabaseConnection(): Promise<boolean> {
   }
 
   if (!supabase) {
-    verificationErrors.splice(0, verificationErrors.length, "Supabase client failed to initialize.");
+    verificationErrors.splice(
+      0,
+      verificationErrors.length,
+      "Supabase client failed to initialize.",
+    );
     supabaseVerified = false;
     return false;
   }

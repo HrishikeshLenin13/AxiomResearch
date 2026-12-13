@@ -17,7 +17,9 @@ export function getInternRecruitCount(intern: MarketingIntern) {
 export function computeInternProgression(intern: MarketingIntern): InternProgression {
   const recruitCount = getInternRecruitCount(intern);
   const role: InternRole =
-    intern.roleOverride === "mentor" || recruitCount >= MENTOR_RECRUIT_THRESHOLD ? "mentor" : "intern";
+    intern.roleOverride === "mentor" || recruitCount >= MENTOR_RECRUIT_THRESHOLD
+      ? "mentor"
+      : "intern";
   const eligibleForCertificate =
     recruitCount >= MENTOR_RECRUIT_THRESHOLD || intern.certificateApproved === true;
 

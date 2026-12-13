@@ -11,6 +11,8 @@ export function splitVolunteerRecords<T extends VolunteerRecordRow>(records: T[]
   const active = known.filter((row) => !row.deletedAt);
   const deleted = known
     .filter((row) => Boolean(row.deletedAt))
-    .sort((a, b) => Date.parse(b.deletedAt || b.updatedAt) - Date.parse(a.deletedAt || a.updatedAt));
+    .sort(
+      (a, b) => Date.parse(b.deletedAt || b.updatedAt) - Date.parse(a.deletedAt || a.updatedAt),
+    );
   return { active, deleted };
 }

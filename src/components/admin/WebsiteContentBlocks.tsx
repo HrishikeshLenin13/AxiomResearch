@@ -71,10 +71,18 @@ export function ContentBlockEditor({ blocks, onBlocksChange }: ContentBlockEdito
           </p>
         </div>
         <div className="flex shrink-0 gap-2">
-          <button type="button" onClick={() => addBlock("heading")} className={adminGhostButtonClass}>
+          <button
+            type="button"
+            onClick={() => addBlock("heading")}
+            className={adminGhostButtonClass}
+          >
             + Heading
           </button>
-          <button type="button" onClick={() => addBlock("paragraph")} className={adminGhostButtonClass}>
+          <button
+            type="button"
+            onClick={() => addBlock("paragraph")}
+            className={adminGhostButtonClass}
+          >
             + Paragraph
           </button>
         </div>

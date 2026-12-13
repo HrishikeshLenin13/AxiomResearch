@@ -40,12 +40,12 @@ export function computeInternLeaderboardFromMembers(
   return rankLeaderboardEntries(entries);
 }
 
-export async function fetchInternLeaderboardFromSupabase(): Promise<InternLeaderboardEntry[] | null> {
+export async function fetchInternLeaderboardFromSupabase(): Promise<
+  InternLeaderboardEntry[] | null
+> {
   if (!isSupabaseConfigured() || !supabase) return null;
 
-  const { data: members, error: membersError } = await supabase
-    .from("members")
-    .select("intern_id");
+  const { data: members, error: membersError } = await supabase.from("members").select("intern_id");
   if (membersError) return null;
 
   const { data: interns, error: internsError } = await supabase

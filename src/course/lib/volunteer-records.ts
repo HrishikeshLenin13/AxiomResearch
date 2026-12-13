@@ -162,8 +162,8 @@ export async function listVolunteerRecords(): Promise<CourseProgressDoc[]> {
   } catch (error) {
     console.warn("Unable to list Firebase volunteer records", error);
   }
-  return [...map.values()].sort((a, b) =>
-    Date.parse(b.lastActiveAt || b.updatedAt) - Date.parse(a.lastActiveAt || a.updatedAt),
+  return [...map.values()].sort(
+    (a, b) => Date.parse(b.lastActiveAt || b.updatedAt) - Date.parse(a.lastActiveAt || a.updatedAt),
   );
 }
 

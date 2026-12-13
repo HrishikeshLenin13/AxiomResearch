@@ -8,8 +8,7 @@ export function scoreQuiz(questions: QuizScoreQuestion[], answers: Record<string
   let correct = 0;
   for (const question of questions) {
     const chosen = answers[question.id];
-    const inRange =
-      Number.isInteger(chosen) && chosen >= 0 && chosen < question.options.length;
+    const inRange = Number.isInteger(chosen) && chosen >= 0 && chosen < question.options.length;
     if (inRange && chosen === question.correctIndex) correct += 1;
   }
   return {
