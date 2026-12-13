@@ -1,3 +1,4 @@
+import { BrandLoading } from "../../components/BrandLoading";
 import { Outlet, useLocation, useNavigate } from "@tanstack/react-router";
 import { useCourse } from "../context/CourseProvider";
 import { CourseHeader } from "./CourseHeader";
@@ -15,14 +16,7 @@ export function CourseModuleShell() {
   ).length;
 
   if (loading) {
-    return (
-      <div
-        role="status"
-        className="min-h-screen grid place-items-center text-[var(--course-ink-soft)]"
-      >
-        Loading...
-      </div>
-    );
+    return <BrandLoading message="Loading..." />;
   }
 
   function goDashboard() {

@@ -1,4 +1,5 @@
 import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
+import { AxiomLogo } from "../components/AxiomLogo";
 import { isAdminSessionActive, signOutAdmin } from "../lib/admin-session";
 import { useVolunteerRecords } from "../components/admin/VolunteerCourseSection";
 import {
@@ -32,7 +33,9 @@ function CompletedVolunteersPage() {
       <div className="mx-auto max-w-6xl">
         <header className="border-b border-border pb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <p className="text-sm text-primary font-medium">Admin</p>
+            <div className="flex items-center gap-3 text-sm font-medium text-muted-foreground">
+              <AxiomLogo size={24} variant="wordmark" /> Admin
+            </div>
             <h1 className="mt-2 text-3xl md:text-4xl font-semibold">Completed volunteers</h1>
             <p className="mt-2 text-sm text-muted-foreground">
               Submitted courses with final grade and completion time.

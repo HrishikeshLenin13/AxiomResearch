@@ -162,10 +162,6 @@
   font-size: 13px;
 }
 .wordmark {
-  gap: 6px;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.045em;
   width: fit-content;
   color: var(--foreground);
 }
@@ -236,7 +232,12 @@
   text-align: center;
 }
 .hero {
-  padding-block: clamp(64px, 6.4vw, 98px) clamp(44px, 4vw, 64px);
+  padding-block: clamp(32px, 3.1vw, 48px) clamp(44px, 4vw, 64px);
+}
+.hero-proof {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto 20px;
 }
 .hero h1,
 .page-intro h1 {
@@ -596,7 +597,14 @@
 }
 @media (max-width: 660px) {
   .hero {
-    padding-block: 56px 38px;
+    padding-block: 28px 38px;
+  }
+  .hero-proof {
+    margin-bottom: 15px;
+  }
+  .hero-proof svg {
+    width: 56px;
+    height: 56px;
   }
   .hero h1 {
     font-size: clamp(38px, 10.8vw, 55px);
@@ -615,9 +623,7 @@
     padding-inline: 19px;
     min-height: 44px;
   }
-  .wordmark {
-    font-size: 17px;
-  }
+
   .gallery-frame {
     height: clamp(354px, 100vw, 440px);
     border-radius: 16px;

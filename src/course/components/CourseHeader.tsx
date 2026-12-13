@@ -3,7 +3,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
 import { useCourse } from "../context/CourseProvider";
 
-import { AxiomMark } from "../../components/AxiomMark";
+import { AxiomLogo } from "../../components/AxiomLogo";
 import { getAxiomWebsiteUrl } from "../lib/website-link";
 type CourseHeaderUser = {
   email?: string | null;
@@ -65,7 +65,7 @@ export function CourseHeader({ user, homeTo = "/learn" }: CourseHeaderProps) {
           onClick={goHome}
           className="flex items-center gap-2.5 group min-w-0 text-left"
         >
-          <AxiomMark size={24} className="shrink-0" />
+          <AxiomLogo size={24} animation="intro" decorative />
           <span className="font-semibold tracking-tight truncate">Research Foundations</span>
         </button>
 

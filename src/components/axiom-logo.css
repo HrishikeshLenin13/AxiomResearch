@@ -1,0 +1,118 @@
+.axiom-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.255em;
+  flex-shrink: 0;
+  line-height: 1;
+  vertical-align: middle;
+  color: #1d1d1f;
+}
+.axiom-logo[data-theme="dark"] {
+  color: #fff;
+}
+.axiom-logo svg {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+.proof-name {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
+  font-size: 0.69em;
+  line-height: 1.15;
+  white-space: nowrap;
+  font-weight: 430;
+  font-kerning: normal;
+  letter-spacing: -0.02em;
+}
+.proof-name span {
+  font-weight: 640;
+  letter-spacing: -0.026em;
+  margin-right: 0.028em;
+}
+
+.proof-name span span {
+  margin-right: 0.04em;
+}
+
+@keyframes proof-assemble {
+  from {
+    stroke-dasharray: 0 202;
+    stroke-dashoffset: -101;
+  }
+  to {
+    stroke-dasharray: 202 0;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes proof-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes proof-arrive {
+  from {
+    stroke-dashoffset: 46;
+  }
+  to {
+    stroke-dashoffset: -118;
+  }
+}
+/* One dash period. Let the trace settle on the right slope between passes. */
+@keyframes proof-travel {
+  0% {
+    stroke-dashoffset: -118;
+    animation-timing-function: cubic-bezier(0.42, 0, 0.65, 0.43);
+  }
+  31% {
+    stroke-dashoffset: -210;
+    animation-timing-function: cubic-bezier(0.33, 0.47, 0.52, 1);
+  }
+  88%,
+  100% {
+    stroke-dashoffset: -370;
+  }
+}
+@keyframes proof-lift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  44% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .axiom-logo[data-motion="loop"] .proof-frame {
+    animation: proof-assemble 0.62s cubic-bezier(0.35, 0, 0.17, 1) backwards;
+  }
+  .axiom-logo[data-motion="loop"] .proof-reveal {
+    animation: proof-reveal 0.44s 0.34s cubic-bezier(0.2, 0.7, 0.25, 1) backwards;
+  }
+  .axiom-logo[data-motion="loop"] .proof-trace {
+    animation:
+      proof-arrive 1.25s 0.75s cubic-bezier(0.32, 0, 0.2, 1) backwards,
+      proof-travel 3.6s 2s infinite;
+  }
+  .axiom-logo[data-motion="intro"] .proof-trace {
+    animation: proof-arrive 0.92s cubic-bezier(0.3, 0, 0.22, 1) backwards;
+    transition: stroke-dashoffset 0.56s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  :is(a, button):focus-visible .axiom-logo[data-motion="intro"] .proof-trace {
+    stroke-dashoffset: -78;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(a, button):hover .axiom-logo[data-motion="intro"] .proof-trace,
+  .axiom-logo[data-motion="intro"]:hover .proof-trace {
+    stroke-dashoffset: -78;
+  }
+  .axiom-logo[data-motion="loop"]:hover .proof-core {
+    animation: proof-lift 0.56s cubic-bezier(0.37, 0, 0.2, 1);
+  }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="AxiomResearch" color="#1D1D1F" fill="none" stroke-width="8" stroke-linejoin="round">
+<title>AxiomResearch</title>
+<style>@media (prefers-color-scheme:dark){svg{color:#fff}}</style>
+<path class="proof-frame" stroke="currentColor" d="M23 82H6L48 9.254 90 82H73"></path>
+<g class="proof-reveal"><path class="proof-core" fill="currentColor" d="M48 34 17.98 86H33.5L39.3 75.95 58.95 52.97Z M63.25 60.41 78.02 86H62.5L57.8 77.86H48Z"></path>
+</g><path class="proof-trace" d="M23 82H6L48 9.254 90 82H73" stroke="#0071E3" stroke-dasharray="46 206" stroke-dashoffset="-118"></path>
+
+</svg>

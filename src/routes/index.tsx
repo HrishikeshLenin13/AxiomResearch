@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { AxiomLogo } from "../components/AxiomLogo";
 import { ResearchGallery } from "../components/ResearchGallery";
 import { More } from "../components/PageShell";
 import { useWebsitePageContent } from "../hooks/useWebsitePageContent";
@@ -26,6 +27,7 @@ function HomePage() {
   return (
     <>
       <header className="hero wrap">
+        <AxiomLogo className="hero-proof" size={76} animation="loop" decorative />
         <h1>{cms.title}</h1>
         <p className="lead">{cms.sub}</p>
         <div className="actions">

@@ -1,7 +1,7 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ChevronRight, Menu, X } from "lucide-react";
-import { AxiomMark } from "./AxiomMark";
+import { AxiomLogo } from "./AxiomLogo";
 import { CourseLink } from "./CourseLink";
 
 const links = [
@@ -13,11 +13,10 @@ const links = [
   ["/contact", "Contact"],
 ] as const;
 
-export function Wordmark() {
+export function Wordmark({ animated = false }: { animated?: boolean }) {
   return (
     <Link to="/" className="wordmark">
-      <AxiomMark size={26} />
-      AxiomResearch
+      <AxiomLogo variant="wordmark" size={26} animation={animated ? "intro" : "static"} />
     </Link>
   );
 }
@@ -44,7 +43,7 @@ export function Navbar() {
         Skip to content
       </a>
       <div className="wrap nav-row">
-        <Wordmark />
+        <Wordmark animated />
         <button
           ref={toggle}
           type="button"

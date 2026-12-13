@@ -1,3 +1,5 @@
+import { AxiomLogo } from "../../components/AxiomLogo";
+import { BrandLoading } from "../../components/BrandLoading";
 import { Link, Outlet, useLocation } from "@tanstack/react-router";
 import { BookOpen, Clock, LogOut, RotateCcw } from "lucide-react";
 import { useCourse } from "../context/CourseProvider";
@@ -14,11 +16,7 @@ export function CourseShell() {
   }
 
   if (loading) {
-    return (
-      <div className="min-h-screen grid place-items-center bg-background text-muted-foreground">
-        Loading course...
-      </div>
-    );
+    return <BrandLoading message="Loading course..." />;
   }
 
   if (!user) {
@@ -36,7 +34,7 @@ export function CourseShell() {
               to="/learn"
               className="text-lg font-semibold hover:text-primary transition-colors"
             >
-              Research Foundations
+              <AxiomLogo size={24} decorative /> Research Foundations
             </Link>
             <p className="text-xs text-muted-foreground mt-0.5">{user.email}</p>
           </div>

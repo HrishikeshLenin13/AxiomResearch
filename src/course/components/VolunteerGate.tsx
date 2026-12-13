@@ -1,3 +1,4 @@
+import { BrandLoading } from "../../components/BrandLoading";
 import type { ReactNode } from "react";
 import { useCourse } from "../context/CourseProvider";
 import { VolunteerAccessScreen } from "./VolunteerAccessScreen";
@@ -15,14 +16,7 @@ export function VolunteerGate({ children }: { children: ReactNode }) {
   }
 
   if (loading || !progress) {
-    return (
-      <div
-        role="status"
-        className="min-h-screen grid place-items-center text-[var(--course-ink-soft)]"
-      >
-        Loading your course...
-      </div>
-    );
+    return <BrandLoading message="Loading your course..." />;
   }
 
   return <>{children}</>;
