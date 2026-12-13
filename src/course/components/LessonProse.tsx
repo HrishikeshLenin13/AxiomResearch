@@ -1,4 +1,9 @@
-import type { Callout, CourseActivity, CourseReflection, VocabularyTerm } from "../data/module-types";
+import type {
+  Callout,
+  CourseActivity,
+  CourseReflection,
+  VocabularyTerm,
+} from "../data/module-types";
 import { AlertTriangle, BookMarked, Lightbulb, Sparkles } from "lucide-react";
 
 export function LessonProse({ body }: { body: string }) {
@@ -47,7 +52,7 @@ export function VocabularyList({ terms }: { terms: VocabularyTerm[] }) {
   return (
     <dl className="space-y-3">
       {terms.map((item) => (
-        <div key={item.term} className="rounded-2xl border border-white/10 bg-white/5 p-4">
+        <div key={item.term} className="rounded-2xl border border-border bg-white/5 p-4">
           <dt className="font-medium flex items-center gap-2">
             <BookMarked size={14} className="text-cyan-glow" />
             {item.term}
@@ -73,10 +78,12 @@ export function ActivityBlock({ activity }: { activity: CourseActivity }) {
           ))}
         </ol>
       </div>
-      <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-sm">
+      <div className="rounded-2xl border border-border bg-white/5 p-4 text-sm">
         <p className="font-medium">Deliverable</p>
         <p className="text-muted-foreground mt-1 leading-relaxed">{activity.deliverable}</p>
-        <p className="text-xs text-muted-foreground mt-2">Estimated time: {activity.timeEstimate}</p>
+        <p className="text-xs text-muted-foreground mt-2">
+          Estimated time: {activity.timeEstimate}
+        </p>
       </div>
     </div>
   );
@@ -96,7 +103,7 @@ export function ReflectionBlock({ reflection }: { reflection: CourseReflection }
           ))}
         </ul>
       </div>
-      <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-sm">
+      <div className="rounded-2xl border border-border bg-white/5 p-4 text-sm">
         <p className="font-medium">Length: {reflection.wordCount}</p>
         <p className="font-medium mt-3">Your response should demonstrate</p>
         <ul className="mt-2 space-y-1 text-muted-foreground list-disc pl-5">

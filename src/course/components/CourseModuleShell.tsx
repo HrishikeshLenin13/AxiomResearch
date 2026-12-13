@@ -9,13 +9,17 @@ export function CourseModuleShell() {
   const navigate = useNavigate();
   const { user, loading, progress, quizSessionActive, setQuizSessionActive } = useCourse();
   const isModuleRoute = location.pathname.includes("/learn/modules/");
+  const lesson = isModuleRoute && !location.pathname.endsWith("/quiz");
   const completed = COURSE_MODULES.filter((module) =>
     progress?.completedModuleIds.includes(module.id),
   ).length;
 
   if (loading) {
     return (
-      <div className="min-h-screen grid place-items-center text-[var(--course-ink-soft)]">
+      <div
+        role="status"
+        className="min-h-screen grid place-items-center text-[var(--course-ink-soft)]"
+      >
         Loading...
       </div>
     );
@@ -38,9 +42,13 @@ export function CourseModuleShell() {
 
       {isModuleRoute ? (
         <div className="border-b border-[var(--course-line)] bg-[var(--course-paper)]/60">
-          <div className="mx-auto max-w-3xl px-5 py-3">
+          <div className={`mx-auto px-5 py-3 ${lesson ? "max-w-6xl" : "max-w-3xl"}`}>
             <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--course-ink-soft)]">
-              <button type="button" onClick={goDashboard} className="hover:text-[var(--course-ink)]">
+              <button
+                type="button"
+                onClick={goDashboard}
+                className="hover:text-[var(--course-ink)]"
+              >
                 ← Dashboard
               </button>
               <span>
@@ -52,9 +60,9 @@ export function CourseModuleShell() {
         </div>
       ) : null}
 
-      <div className="mx-auto max-w-3xl px-5 py-8">
+      <main className={`mx-auto px-5 py-8 ${lesson ? "max-w-6xl" : "max-w-3xl"}`}>
         <Outlet />
-      </div>
+      </main>
     </div>
   );
 }

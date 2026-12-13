@@ -29,16 +29,19 @@ export function CourseShell() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="border-b border-white/10 bg-background/80 backdrop-blur sticky top-0 z-20">
+      <header className="border-b border-border bg-background/80 backdrop-blur sticky top-0 z-20">
         <div className="mx-auto max-w-7xl px-4 md:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <Link to="/learn" className="text-lg font-semibold hover:text-primary transition-colors">
+            <Link
+              to="/learn"
+              className="text-lg font-semibold hover:text-primary transition-colors"
+            >
               Research Foundations
             </Link>
             <p className="text-xs text-muted-foreground mt-0.5">{user.email}</p>
           </div>
           <div className="flex items-center gap-3 flex-wrap">
-            <div className="glass rounded-full px-4 py-2 text-sm flex items-center gap-2">
+            <div className="bg-muted rounded-full px-4 py-2 text-sm flex items-center gap-2">
               <Clock size={14} className="text-cyan-glow" />
               <span>{formatDuration(activeTimerMs)}</span>
               <button
@@ -53,7 +56,7 @@ export function CourseShell() {
             <button
               type="button"
               onClick={() => void signOut()}
-              className="rounded-full border border-white/15 px-4 py-2 text-sm inline-flex items-center gap-2 hover:bg-white/5"
+              className="rounded-full border border-border px-4 py-2 text-sm inline-flex items-center gap-2 hover:bg-white/5"
             >
               <LogOut size={14} />
               Sign out
@@ -63,8 +66,10 @@ export function CourseShell() {
       </header>
 
       <div className="mx-auto max-w-7xl px-4 md:px-6 py-8 grid lg:grid-cols-[280px_1fr] gap-8">
-        <aside className="glass rounded-3xl p-4 h-fit lg:sticky lg:top-28">
-          <p className="text-xs uppercase tracking-wider text-muted-foreground px-2 mb-3">Modules</p>
+        <aside className="bg-muted rounded-3xl p-4 h-fit lg:sticky lg:top-28">
+          <p className="text-xs uppercase tracking-wider text-muted-foreground px-2 mb-3">
+            Modules
+          </p>
           <nav className="space-y-1">
             {COURSE_MODULES.map((module) => {
               const unlocked = isModuleUnlocked(module.id, completed);
@@ -87,7 +92,7 @@ export function CourseShell() {
                     <div>
                       <p className="font-medium">Module {module.number}</p>
                       <p className="text-xs text-muted-foreground line-clamp-2">{module.title}</p>
-                      {passed && <p className="text-xs text-emerald-400 mt-1">Completed</p>}
+                      {passed && <p className="text-xs text-emerald-700 mt-1">Completed</p>}
                       {!unlocked && <p className="text-xs text-muted-foreground mt-1">Locked</p>}
                     </div>
                   </div>

@@ -16,7 +16,10 @@ export function VolunteerGate({ children }: { children: ReactNode }) {
 
   if (loading || !progress) {
     return (
-      <div className="min-h-screen grid place-items-center text-[var(--course-ink-soft)]">
+      <div
+        role="status"
+        className="min-h-screen grid place-items-center text-[var(--course-ink-soft)]"
+      >
         Loading your course...
       </div>
     );

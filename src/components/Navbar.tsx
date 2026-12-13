@@ -1,122 +1,83 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronRight, Menu, X } from "lucide-react";
 import { AxiomMark } from "./AxiomMark";
+import { CourseLink } from "./CourseLink";
 
 const links = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
-  { to: "/programs", label: "Programs" },
-  { to: "/course", label: "Course" },
-  { to: "/volunteer", label: "Volunteer" },
-  { to: "/careers", label: "Careers" },
-  { to: "/research", label: "Research" },
-  { to: "/faq", label: "FAQ" },
-  { to: "/contact", label: "Contact" },
-];
+  ["/course", "Foundations"],
+  ["/programs", "Programs"],
+  ["/research", "Research"],
+  ["/volunteer", "Volunteer"],
+  ["/about", "About"],
+  ["/contact", "Contact"],
+] as const;
+
+export function Wordmark() {
+  return (
+    <Link to="/" className="wordmark">
+      <AxiomMark size={26} />
+      AxiomResearch
+    </Link>
+  );
+}
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const loc = useLocation();
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => { setOpen(false); }, [loc.pathname]);
-
+  const toggle = useRef<HTMLButtonElement>(null);
+  const path = useLocation({ select: (state) => state.pathname });
+  useEffect(() => setOpen(false), [path]);
   return (
-    <motion.header
-      initial={{ y: -40, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled ? "py-3" : "py-5"
-      }`}
+    <header
+      className="masthead"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          toggle.current?.focus();
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
     >
-      <div className="mx-auto max-w-7xl px-5">
-        <div className={`flex items-center justify-between rounded-full px-5 transition-all duration-500 ${
-          scrolled ? "glass-strong py-2.5 shadow-lg shadow-black/40" : "py-3"
-        }`}>
-          <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="relative text-foreground">
-              <AxiomMark size={36} className="transition-transform duration-500 group-hover:rotate-[18deg]" />
-              <div className="absolute inset-0 bg-gradient-to-br from-violet/40 to-cyan-glow/30 blur-xl opacity-0 group-hover:opacity-70 transition-opacity" />
-            </div>
-            <span className="font-display font-semibold tracking-tight text-lg">Axiom</span>
-          </Link>
-
-          <nav className="hidden lg:flex items-center gap-1">
-            {links.map((l) => {
-              const active = loc.pathname === l.to;
-              return (
-                <Link
-                  key={l.to}
-                  to={l.to}
-                  className={`relative px-3.5 py-2 text-sm rounded-full transition-colors ${
-                    active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="nav-pill"
-                      className="absolute inset-0 rounded-full bg-white/5 border border-white/10"
-                      transition={{ type: "spring", stiffness: 400, damping: 35 }}
-                    />
-                  )}
-                  <span className="relative">{l.label}</span>
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="hidden lg:block">
+      <a className="skip" href="#content">
+        Skip to content
+      </a>
+      <div className="wrap nav-row">
+        <Wordmark />
+        <button
+          ref={toggle}
+          type="button"
+          className="menu-toggle"
+          aria-expanded={open}
+          aria-controls="site-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? <X size={21} /> : <Menu size={21} />}
+        </button>
+        <nav id="site-menu" aria-label="Main" data-open={open}>
+          {links.map(([to, label]) => (
             <Link
-              to="/volunteer"
-              className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-4 py-2 text-sm font-medium hover:bg-primary/90 transition"
+              key={to}
+              to={to}
+              activeProps={{ "aria-current": "page" }}
+              onClick={() => setOpen(false)}
             >
-              Join Axiom
+              {label}
             </Link>
+          ))}
+          <div className="mobile-extra">
+            <Link to="/founders">Founders</Link>
+            <Link to="/careers">Careers</Link>
+            <Link to="/faq">FAQ</Link>
+            <Link to="/join">Join Axiom</Link>
           </div>
-
-          <button
-            className="lg:hidden p-2 rounded-full glass"
-            onClick={() => setOpen((o) => !o)}
-            aria-label="Menu"
-          >
-            {open ? <X size={18} /> : <Menu size={18} />}
-          </button>
-        </div>
-
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              className="lg:hidden mt-3 glass-strong rounded-3xl p-4 flex flex-col"
-            >
-              {links.map((l) => (
-                <Link
-                  key={l.to}
-                  to={l.to}
-                  className="px-4 py-3 text-sm rounded-xl hover:bg-white/5"
-                >
-                  {l.label}
-                </Link>
-              ))}
-              <Link to="/volunteer" className="mt-2 text-center bg-primary text-primary-foreground rounded-xl px-4 py-3 font-medium">
-                Join Axiom
-              </Link>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        </nav>
+        <CourseLink className="text-link">
+          Sign in <ChevronRight size={14} />
+        </CourseLink>
       </div>
-    </motion.header>
+    </header>
   );
 }

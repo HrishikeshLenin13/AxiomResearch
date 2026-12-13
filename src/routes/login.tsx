@@ -1,5 +1,5 @@
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
-import { Lock } from "lucide-react";
+import { Wordmark } from "../components/Navbar";
 import { FormEvent, useState } from "react";
 import { isAdminSessionActive, signInAdmin } from "../lib/admin-session";
 
@@ -17,10 +17,7 @@ export const Route = createFileRoute("/login")({
     }
   },
   head: () => ({
-    meta: [
-      { title: "Admin Login — Axiom" },
-      { name: "robots", content: "noindex,nofollow" },
-    ],
+    meta: [{ title: "Admin Login — Axiom" }, { name: "robots", content: "noindex,nofollow" }],
   }),
   component: LoginPage,
 });
@@ -47,12 +44,12 @@ function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen bg-background px-6 py-12 flex items-center justify-center">
-      <form onSubmit={handleSubmit} className="w-full max-w-sm glass-strong rounded-3xl p-8">
-        <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary grid place-items-center mb-5">
-          <Lock size={20} />
+    <main className="min-h-screen bg-muted px-6 py-12 flex items-center justify-center">
+      <form onSubmit={handleSubmit} className="w-full form-panel">
+        <div className="mb-9">
+          <Wordmark />
         </div>
-        <h1 className="text-3xl font-semibold">Admin Login</h1>
+        <h1 className="text-3xl font-semibold">Admin sign in</h1>
         <p className="mt-2 text-sm text-muted-foreground">Enter the admin password to continue.</p>
         <label className="mt-6 block text-sm font-medium" htmlFor="login-password">
           Password
@@ -66,12 +63,12 @@ function LoginPage() {
           autoComplete="current-password"
           required
         />
-        {error && <p className="mt-3 text-sm text-destructive">{error}</p>}
-        <button
-          type="submit"
-          disabled={submitting}
-          className="mt-6 w-full rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition disabled:opacity-50"
-        >
+        {error && (
+          <p role="alert" className="mt-3 text-sm text-destructive">
+            {error}
+          </p>
+        )}
+        <button type="submit" disabled={submitting} className="mt-6 w-full action">
           {submitting ? "Signing in..." : "Log in"}
         </button>
       </form>

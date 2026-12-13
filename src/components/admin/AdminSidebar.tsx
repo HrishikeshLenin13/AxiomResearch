@@ -1,16 +1,14 @@
+import { Link } from "@tanstack/react-router";
 import { adminCategories } from "./constants";
 
 export function AdminSidebar() {
   return (
-    <aside className="lg:w-64 shrink-0 rounded-2xl border border-border bg-white/40 p-5">
-      <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">Sections</p>
-      <nav className="mt-4 space-y-5" aria-label="Admin sections">
+    <aside className="lg:w-56 shrink-0 rounded-2xl bg-muted p-5 h-fit lg:sticky lg:top-6">
+      <nav className="space-y-3" aria-label="Admin sections">
         {adminCategories.map((category) => (
           <div key={category.title}>
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              {category.title}
-            </p>
-            <ul className="mt-2 space-y-1">
+            <p className="text-sm font-semibold text-muted-foreground">{category.title}</p>
+            <ul className="mt-2 flex flex-wrap lg:block">
               {category.sections.map((section) => (
                 <li key={section.id}>
                   <a
@@ -24,6 +22,18 @@ export function AdminSidebar() {
             </ul>
           </div>
         ))}
+        <Link
+          className="flex items-center min-h-9 text-sm text-[var(--link)] hover:underline"
+          to="/admin/volunteers"
+        >
+          Active volunteers
+        </Link>
+        <Link
+          className="flex items-center min-h-9 text-sm text-[var(--link)] hover:underline"
+          to="/admin/volunteers/completed"
+        >
+          Completed courses
+        </Link>
       </nav>
     </aside>
   );

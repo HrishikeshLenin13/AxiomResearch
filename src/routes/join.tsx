@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { FormEvent, useState } from "react";
 import { PageHero } from "../components/PageShell";
 import { Reveal } from "../components/Reveal";
@@ -18,6 +18,7 @@ function JoinPage() {
   const ref = new URLSearchParams(window.location.search).get("ref");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [unmatched, setUnmatched] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [assignedIntern, setAssignedIntern] = useState<string | null>(null);
 
@@ -25,7 +26,9 @@ function JoinPage() {
     event.preventDefault();
     const result = registerMemberReferral(name, email, ref);
     setAssignedIntern(result.internName ?? null);
-    setSubmitted(true);
+    setSubmitted(result.assigned);
+    setUnmatched(!result.assigned);
+    if (!result.assigned) return;
     setName("");
     setEmail("");
   }
@@ -34,15 +37,15 @@ function JoinPage() {
     <>
       <PageHero
         eyebrow="Join"
-        title={<>Join the <span className="text-gradient-brand">Axiom community.</span></>}
-        sub="Create your member profile to get started with programs and updates."
+        title="Join the Axiom community."
+        sub="Use your referral link to register. If you don’t have one, contact the team to get started."
       />
       <section className="relative pb-28 md:pb-32 px-6">
         <div className="mx-auto max-w-lg">
           <Reveal>
-            <div className="glass-strong rounded-3xl p-8 md:p-10">
+            <div className="form-panel">
               {submitted ? (
-                <div className="text-center">
+                <div className="text-center" role="status">
                   <h2 className="text-2xl font-semibold">You&apos;re signed up</h2>
                   <p className="mt-3 text-muted-foreground leading-relaxed">
                     {assignedIntern
@@ -63,6 +66,7 @@ function JoinPage() {
                     </label>
                     <input
                       id="join-name"
+                      autoComplete="name"
                       value={name}
                       onChange={(event) => setName(event.target.value)}
                       required
@@ -75,6 +79,7 @@ function JoinPage() {
                     </label>
                     <input
                       id="join-email"
+                      autoComplete="email"
                       type="email"
                       value={email}
                       onChange={(event) => setEmail(event.target.value)}
@@ -82,12 +87,21 @@ function JoinPage() {
                       className="w-full rounded-2xl border border-border bg-white/40 px-4 py-3 text-sm outline-none focus:border-primary"
                     />
                   </div>
-                  <button
-                    type="submit"
-                    className="w-full rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition"
-                  >
+                  {unmatched && (
+                    <p role="alert">
+                      We couldn’t match your referral. Check your link or{" "}
+                      <Link className="text-link" to="/contact">
+                        contact the team
+                      </Link>
+                      .
+                    </p>
+                  )}
+                  <button type="submit" className="w-full action">
                     Sign up
                   </button>
+                  <Link to="/contact" className="text-link w-full">
+                    Contact the team
+                  </Link>
                 </form>
               )}
             </div>

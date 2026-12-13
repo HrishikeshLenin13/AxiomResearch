@@ -13,9 +13,7 @@ export const Route = createFileRoute("/learn/modules/$moduleId/quiz")({
   head: ({ params }) => {
     const module = getModuleById(params.moduleId);
     return {
-      meta: [
-        { title: `Quiz — ${module?.title ?? "Module"} — Research Foundations` },
-      ],
+      meta: [{ title: `Quiz — ${module?.title ?? "Module"} — Research Foundations` }],
     };
   },
   component: ModuleQuizPage,
@@ -31,11 +29,14 @@ function ModuleQuizPage() {
   if (!isModuleUnlocked(module.id, completed)) {
     return (
       <div className="course-card p-8">
-        <h1 className="course-serif text-3xl">Quiz locked</h1>
+        <h1 className="text-3xl">Quiz locked</h1>
         <p className="text-[var(--course-ink-soft)] mt-2">
           Pass the previous unit quiz with at least 80% to unlock this quiz.
         </p>
-        <Link to="/learn/dashboard" className="inline-block mt-4 text-[var(--course-accent-deep)] font-medium">
+        <Link
+          to="/learn/dashboard"
+          className="inline-block mt-4 text-[var(--course-accent-deep)] font-medium"
+        >
           Back to dashboard
         </Link>
       </div>

@@ -141,7 +141,7 @@ export function useVolunteerRecords() {
 function SummaryCard({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl border border-border bg-white/50 p-4">
-      <p className="text-xs uppercase tracking-wide text-muted-foreground">{label}</p>
+      <p className="text-sm text-muted-foreground">{label}</p>
       <p className="mt-2 text-2xl font-semibold">{value}</p>
     </div>
   );
@@ -172,11 +172,15 @@ export function VolunteerSummarySection() {
       description="Live stats from Firestore volunteer progress. Google Sheets mirrors the same data for export."
     >
       {loading ? (
-        <p className="text-sm text-muted-foreground">Loading summary...</p>
+        <div role="status" aria-label="Loading summary" className="summary-stats">
+          {Array.from({ length: 4 }, (_, i) => (
+            <div key={i} className="rounded-xl bg-muted" />
+          ))}
+        </div>
       ) : error ? (
         <p className="text-sm text-destructive">{error}</p>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="summary-stats">
           <SummaryCard label="Total volunteers" value={String(records.length)} />
           <SummaryCard label="Active (14 days)" value={String(active.length)} />
           <SummaryCard label="Completed" value={String(completed.length)} />
@@ -224,7 +228,12 @@ export function AllVolunteersSection() {
       description="Every active volunteer record. Delete moves someone to Recently deleted — they cannot resume the course until you remove them permanently or re-create them."
     >
       {loading ? (
-        <p className="text-sm text-muted-foreground">Loading volunteers...</p>
+        <p
+          role="status"
+          className="rounded-xl bg-muted text-center px-4 py-8 text-sm text-muted-foreground"
+        >
+          Loading volunteers…
+        </p>
       ) : error ? (
         <p className="text-sm text-destructive">{error}</p>
       ) : (
@@ -279,7 +288,12 @@ export function RecentlyDeletedVolunteersSection() {
       description="Volunteers you removed from the active list. Delete forever erases their progress and Volunteer ID from the system."
     >
       {loading ? (
-        <p className="text-sm text-muted-foreground">Loading deleted volunteers...</p>
+        <p
+          role="status"
+          className="rounded-xl bg-muted text-center px-4 py-8 text-sm text-muted-foreground"
+        >
+          Loading deleted volunteers…
+        </p>
       ) : error ? (
         <p className="text-sm text-destructive">{error}</p>
       ) : (
@@ -309,7 +323,12 @@ export function ActiveVolunteersSection() {
       description="Volunteers with activity in the last 14 days who have not submitted the course."
     >
       {loading ? (
-        <p className="text-sm text-muted-foreground">Loading volunteers...</p>
+        <p
+          role="status"
+          className="rounded-xl bg-muted text-center px-4 py-8 text-sm text-muted-foreground"
+        >
+          Loading volunteers…
+        </p>
       ) : error ? (
         <p className="text-sm text-destructive">{error}</p>
       ) : (
@@ -334,7 +353,12 @@ export function CompletedVolunteersSection() {
       description="Volunteers who submitted Research Foundations, with final grade and completion time."
     >
       {loading ? (
-        <p className="text-sm text-muted-foreground">Loading volunteers...</p>
+        <p
+          role="status"
+          className="rounded-xl bg-muted text-center px-4 py-8 text-sm text-muted-foreground"
+        >
+          Loading volunteers…
+        </p>
       ) : error ? (
         <p className="text-sm text-destructive">{error}</p>
       ) : (

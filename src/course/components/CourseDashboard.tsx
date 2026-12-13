@@ -13,7 +13,15 @@ import { CourseHeader } from "./CourseHeader";
 import { CourseProgressBar } from "./CourseProgressBar";
 
 export function CourseDashboard() {
-  const { user, volunteer, progress, activeTimerMs, resetCourseProgress, submitCourse, sheetsWarning } = useCourse();
+  const {
+    user,
+    volunteer,
+    progress,
+    activeTimerMs,
+    resetCourseProgress,
+    submitCourse,
+    sheetsWarning,
+  } = useCourse();
   const completed = progress?.completedModuleIds ?? [];
   const total = COURSE_MODULES.length;
   const firstName = volunteer?.firstName ?? user?.displayName?.split(" ")[0] ?? "Student";
@@ -32,9 +40,9 @@ export function CourseDashboard() {
     <div className="min-h-screen">
       <CourseHeader user={user} homeTo="/learn/dashboard" />
 
-      <main className="mx-auto max-w-3xl px-5 py-10 md:py-14">
-        <p className="course-kicker">Welcome</p>
-        <h1 className="course-serif text-5xl md:text-6xl mt-2 leading-none">{firstName}</h1>
+      <main className="mx-auto max-w-4xl px-5 py-10 md:py-14">
+        <p className="course-kicker">Your dashboard</p>
+        <h1 className="text-5xl md:text-6xl mt-2 leading-none">Welcome, {firstName}.</h1>
         {volunteer ? (
           <p className="mt-2 text-sm text-[var(--course-ink-soft)]">
             Volunteer ID {volunteer.volunteerId}
@@ -52,7 +60,7 @@ export function CourseDashboard() {
         </p>
 
         <div className="mt-8">
-          <div className="flex items-center justify-between text-sm mb-2">
+          <div className="flex flex-wrap gap-2 items-center justify-between text-sm mb-2">
             <span className="text-[var(--course-ink-soft)]">Course progress</span>
             <span className="font-medium">
               {modulesPassed} / {total} units · {statusLabel}
@@ -62,16 +70,48 @@ export function CourseDashboard() {
         </div>
 
         {progress ? (
-          <div className="mt-4 flex flex-wrap gap-4 text-sm">
-            <button type="button" className="underline underline-offset-4" onClick={() => downloadStudySummary(progress, COURSE_MODULES, activeTimerMs)}>Download study summary</button>
-            <button type="button" className="underline underline-offset-4" onClick={() => downloadStudySummary(progress, COURSE_MODULES, activeTimerMs, "json")}>Download JSON</button>
-            <button type="button" className="underline underline-offset-4" onClick={() => downloadStudySummary(progress, COURSE_MODULES, activeTimerMs, "csv")}>Download CSV</button>
-            <button type="button" className="underline underline-offset-4" onClick={() => downloadStudySummary(progress, COURSE_MODULES, activeTimerMs, "markdown")}>Download Markdown</button>
-            <button type="button" className="underline underline-offset-4" onClick={() => downloadStudySummary(progress, COURSE_MODULES, activeTimerMs, "review-csv")}>Download review queue (CSV)</button>
-          </div>
+          <details className="mt-5 study-tools">
+            <summary>Download study materials</summary>
+            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-3 text-sm">
+              <button
+                type="button"
+                className="underline underline-offset-4"
+                onClick={() => downloadStudySummary(progress, COURSE_MODULES, activeTimerMs)}
+              >
+                Download study summary
+              </button>
+              <button
+                type="button"
+                className="underline underline-offset-4"
+                onClick={() =>
+                  downloadStudySummary(progress, COURSE_MODULES, activeTimerMs, "json")
+                }
+              >
+                Download JSON
+              </button>
+              <button
+                type="button"
+                className="underline underline-offset-4"
+                onClick={() => downloadStudySummary(progress, COURSE_MODULES, activeTimerMs, "csv")}
+              >
+                Download CSV
+              </button>
+              <button
+                type="button"
+                className="underline underline-offset-4"
+                onClick={() =>
+                  downloadStudySummary(progress, COURSE_MODULES, activeTimerMs, "markdown")
+                }
+              >
+                Download Markdown
+              </button>
+              {/* prettier-ignore */}
+              <button type="button" className="underline underline-offset-4" onClick={() => downloadStudySummary(progress, COURSE_MODULES, activeTimerMs, "review-csv")}>Download review queue (CSV)</button>
+            </div>
+          </details>
         ) : null}
 
-        <div className="mt-8 space-y-3">
+        <div className="mt-10">
           {COURSE_MODULES.map((module) => {
             const unlocked = isModuleUnlocked(module.id, completed);
             const passed = completed.includes(module.id);
@@ -85,9 +125,10 @@ export function CourseDashboard() {
                 <div className="flex-1 min-w-0">
                   <p className="font-semibold leading-tight flex items-center gap-2">
                     {module.title}
-                    {!unlocked ? <Lock size={14} /> : null}
                   </p>
-                  <p className="text-sm text-[var(--course-ink-soft)] italic mt-0.5">{module.tagline}</p>
+                  <p className="text-sm text-[var(--course-ink-soft)] italic mt-0.5">
+                    {module.tagline}
+                  </p>
                   {score ? (
                     <p className="text-xs text-[var(--course-ink-soft)] mt-1">
                       Grade: {Math.round(score.score * 100)}% · Attempts: {score.attempts}
@@ -95,12 +136,14 @@ export function CourseDashboard() {
                   ) : unlocked ? (
                     <p className="text-xs text-[var(--course-ink-soft)] mt-1">Not yet submitted</p>
                   ) : (
-                    <p className="text-xs text-[var(--course-ink-soft)] mt-1">Pass the previous quiz to unlock</p>
+                    <p className="text-xs text-[var(--course-ink-soft)] mt-1">
+                      Pass the previous quiz to unlock
+                    </p>
                   )}
                   {passed ? <p className="text-xs text-emerald-700 mt-1">Passed</p> : null}
                 </div>
                 {unlocked ? (
-                  <div className="flex items-center gap-2 shrink-0">
+                  <div className="flex items-center gap-2 shrink-0 flex-col sm:flex-row">
                     <Link
                       to="/learn/modules/$moduleId"
                       params={{ moduleId: module.id }}
@@ -112,7 +155,7 @@ export function CourseDashboard() {
                     <Link
                       to="/learn/modules/$moduleId/quiz"
                       params={{ moduleId: module.id }}
-                      className="text-xs font-medium text-[var(--course-accent-deep)] hover:underline"
+                      className="text-sm font-medium text-[var(--course-accent-deep)] hover:underline"
                     >
                       Quiz
                     </Link>
@@ -137,8 +180,7 @@ export function CourseDashboard() {
               </p>
               {finalRecord ? (
                 <p className="text-xs text-[var(--course-ink-soft)] mt-1">
-                  Grade: {Math.round(finalRecord.score * 100)}%
-                  {finalPassed ? " · Passed" : ""}
+                  Grade: {Math.round(finalRecord.score * 100)}%{finalPassed ? " · Passed" : ""}
                 </p>
               ) : null}
             </div>
@@ -160,7 +202,7 @@ export function CourseDashboard() {
 
         {finalPassed && !courseSubmitted ? (
           <div className="course-card mt-8 p-6 text-center">
-            <h2 className="course-serif text-3xl">Ready to submit</h2>
+            <h2 className="text-3xl">Ready to submit</h2>
             <p className="text-[var(--course-ink-soft)] mt-2">
               Final exam grade: {Math.round((finalRecord?.score ?? 0) * 100)}%
             </p>
@@ -179,7 +221,7 @@ export function CourseDashboard() {
 
         {courseSubmitted ? (
           <div className="course-card mt-8 p-6 text-center">
-            <h2 className="course-serif text-3xl">Course submitted</h2>
+            <h2 className="text-3xl">Course submitted</h2>
             <p className="text-[var(--course-ink-soft)] mt-2">
               Final grade: {Math.round((finalRecord?.score ?? 0) * 100)}%
             </p>

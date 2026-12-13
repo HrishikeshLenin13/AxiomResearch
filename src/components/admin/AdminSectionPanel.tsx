@@ -23,9 +23,9 @@ export function AdminSectionPanel({
   children: ReactNode;
 }) {
   return (
-    <article id={id} className="scroll-mt-24 rounded-2xl border border-border bg-white/45 p-5 md:p-6">
+    <article id={id} className="scroll-mt-16 min-w-0">
       <header className="mb-4 border-b border-border/70 pb-4">
-        <h3 className="text-base font-semibold">{title}</h3>
+        <h3 className="text-2xl font-semibold">{title}</h3>
         <p className="mt-1 text-sm text-muted-foreground">{description}</p>
       </header>
       {children}

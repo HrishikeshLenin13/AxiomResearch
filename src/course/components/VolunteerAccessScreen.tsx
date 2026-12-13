@@ -28,13 +28,10 @@ export function VolunteerAccessScreen() {
     <div className="min-h-screen">
       <CourseHeader user={null} showCourseBadge={false} />
       <main className="mx-auto max-w-lg px-5 py-12 md:py-16">
-        <p className="course-kicker">Axiom Research Initiative</p>
-        <h1 className="course-serif text-4xl md:text-5xl mt-3 leading-tight">
-          Volunteer Course Access
-        </h1>
+        <p className="course-kicker">Research Foundations</p>
+        <h1 className="text-4xl md:text-5xl mt-3 leading-tight">Volunteer sign in</h1>
         <p className="mt-4 text-[var(--course-ink-soft)] leading-relaxed">
-          Research Foundations is for Axiom volunteers. Enter the access password you received
-          before continuing to identification.
+          Enter the access password Axiom sent you. You’ll use your volunteer ID in the next step.
         </p>
 
         <form onSubmit={handleSubmit} className="course-card mt-8 p-6 md:p-8">
@@ -52,7 +49,11 @@ export function VolunteerAccessScreen() {
             placeholder="Enter your access password"
             required
           />
-          {error ? <p className="mt-3 text-sm text-red-700">{error}</p> : null}
+          {error ? (
+            <p role="alert" className="mt-3 text-sm text-red-700">
+              {error}
+            </p>
+          ) : null}
           <button type="submit" disabled={submitting} className="course-btn-primary mt-6 w-full">
             {submitting ? "Checking..." : "Continue"}
           </button>

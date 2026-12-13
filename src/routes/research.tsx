@@ -1,13 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CmsPageHero } from "../components/CmsPageHero";
-import { Reveal } from "../components/Reveal";
-import { FileText } from "lucide-react";
-
+import { More, NextStep } from "../components/PageShell";
 export const Route = createFileRoute("/research")({
   head: () => ({
     meta: [
       { title: "Research Database — Axiom" },
-      { name: "description", content: "An open, peer-reviewed archive of student research from across the Axiom network." },
+      {
+        name: "description",
+        content:
+          "An open, peer-reviewed archive of student research from across the Axiom network.",
+      },
     ],
   }),
   component: ResearchPage,
@@ -18,27 +20,38 @@ function ResearchPage() {
     <>
       <CmsPageHero
         pageKey="research"
-        eyebrow="Research database"
-        fallbackTitle={<>An open archive of <span className="text-gradient-brand">student work.</span></>}
-        fallbackTitleText="An open archive of student work."
-        fallbackSub="The research archive will open once reviewed student papers are ready for publication."
+        eyebrow="Research"
+        fallbackTitle="Explore student research."
+        fallbackTitleText="Explore student research."
+        fallbackSub="Study a question with a mentor, join a research team, or learn how student papers are reviewed."
       />
-
-      <section className="relative pb-28 md:pb-32 px-6">
-        <div className="mx-auto max-w-4xl">
-          <Reveal>
-            <div className="glass-strong rounded-3xl p-8 md:p-12 text-center">
-              <div className="mx-auto w-14 h-14 rounded-2xl bg-primary/10 text-primary grid place-items-center mb-5">
-                <FileText size={24} />
-              </div>
-              <h2 className="text-3xl font-semibold">Research archive coming soon</h2>
-              <p className="mt-4 text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-                Papers will be added after the team has received, reviewed, and approved real student submissions.
-              </p>
-            </div>
-          </Reveal>
+      <section className="wrap split feature !pt-0">
+        <img src="/images/glacier.webp" alt="The edge of a glacier in a mountain valley" />
+        <div>
+          <h2>Start with a question.</h2>
+          <p>
+            How has this glacier changed over time? To investigate, you could compare photographs
+            taken in the same season across several years. What would you measure, and how would you
+            account for different camera angles?
+          </p>
+          <More to="/programs">Explore research opportunities</More>
         </div>
       </section>
+      <section className="band">
+        <div className="wrap split">
+          <h2>Open Research Database</h2>
+          <div>
+            <p>
+              The archive will open when the first student papers have passed peer review. Reviewers
+              check the evidence, clarity, and originality of each submission.
+            </p>
+            <More to="/volunteer">Become a reviewer</More>
+          </div>
+        </div>
+      </section>
+      <NextStep title="Have a project in mind?">
+        <More to="/contact">Talk to the team</More>
+      </NextStep>
     </>
   );
 }
